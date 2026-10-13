@@ -141,8 +141,66 @@ pub fn ui_bold(size: f32) -> FontId {
     FontId::new(size, FontFamily::Name(UI_BOLD.into()))
 }
 
+/// Fonts the user installed in their own font folders (`~/.local/share/fonts`, `~/.fonts`),
+/// as (family name, file), read once at runtime and never embedded. Cells whose font name is one
+/// of these families draw in that face; the font menu lists them after the built-in names.
+pub fn user_doc_fonts() -> &'static [(String, std::path::PathBuf)] {
+    static FONTS: std::sync::OnceLock<Vec<(String, std::path::PathBuf)>> = std::sync::OnceLock::new();
+    FONTS.get_or_init(scan_user_doc_fonts)
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+fn scan_user_doc_fonts() -> Vec<(String, std::path::PathBuf)> {
+    use skrifa::MetadataProvider as _;
+    let Some(home) = std::env::var_os("HOME").map(std::path::PathBuf::from) else {
+        return Vec::new();
+    };
+    let mut out: Vec<(String, std::path::PathBuf)> = Vec::new();
+    let mut stack = vec![home.join(".local/share/fonts"), home.join(".fonts")];
+    let mut seen = 0usize;
+    while let Some(dir) = stack.pop() {
+        let Ok(rd) = std::fs::read_dir(&dir) else { continue };
+        for e in rd.flatten() {
+            let p = e.path();
+            if p.is_dir() {
+                stack.push(p);
+                continue;
+            }
+            let ext = p.extension().and_then(|x| x.to_str()).map(str::to_ascii_lowercase);
+            if !matches!(ext.as_deref(), Some("ttf" | "otf")) {
+                continue;
+            }
+            seen += 1;
+            if seen > 500 || std::fs::metadata(&p).map_or(true, |m| m.len() > 32 << 20) {
+                continue;
+            }
+            let Ok(bytes) = std::fs::read(&p) else { continue };
+            let Ok(font) = skrifa::FontRef::new(&bytes) else { continue };
+            let names = font.localized_strings(skrifa::string::StringId::FAMILY_NAME);
+            let Some(family) = names.english_or_first().map(|s| s.to_string()) else { continue };
+            if !out.iter().any(|(f, _)| f.eq_ignore_ascii_case(&family)) {
+                out.push((family, p));
+            }
+        }
+    }
+    out.sort_by_key(|(f, _)| f.to_lowercase());
+    out
+}
+
+#[cfg(target_arch = "wasm32")]
+fn scan_user_doc_fonts() -> Vec<(String, std::path::PathBuf)> {
+    Vec::new()
+}
+
+fn user_doc_key(family: &str) -> String {
+    format!("doc:{family}")
+}
+
 /// The font family to use for a cell font name and weight.
 pub fn cell_family(name: &str, bold: bool, italic: bool) -> FontFamily {
+    if let Some((f, _)) = user_doc_fonts().iter().find(|(f, _)| f.eq_ignore_ascii_case(name)) {
+        return FontFamily::Name(user_doc_key(f).into());
+    }
     let lower = name.to_ascii_lowercase();
     if lower.contains("courier") || lower.contains("mono") || lower.contains("consolas") {
         return FontFamily::Name(MONO.into());
@@ -312,6 +370,20 @@ pub fn font_definitions() -> FontDefinitions {
     // Default proportional text in widgets uses the UI font.
     if let Some(ui) = fonts.families.get(&FontFamily::Name(UI.into())).cloned() {
         fonts.families.insert(FontFamily::Proportional, ui);
+    }
+    // The user's installed fonts, one named family each (their face first, then the UI chain).
+    let base: Vec<String> = fonts.families.get(&FontFamily::Proportional).cloned().unwrap_or_default();
+    for (family, path) in user_doc_fonts() {
+        let key = user_doc_key(family);
+        let Ok(bytes) = std::fs::read(path) else {
+            // Keep the family defined so a cell naming it never refers to a missing family.
+            fonts.families.insert(FontFamily::Name(key.into()), base.clone());
+            continue;
+        };
+        fonts.font_data.insert(key.clone(), Arc::new(FontData::from_owned(bytes)));
+        let mut chain = vec![key.clone()];
+        chain.extend(base.iter().cloned());
+        fonts.families.insert(FontFamily::Name(key.into()), chain);
     }
     apply_user_fonts(&mut fonts, &[("regular", FontFamily::Proportional), ("regular", FontFamily::Name(UI.into())), ("bold", FontFamily::Name(UI_BOLD.into()))]);
     fonts

@@ -16,6 +16,8 @@ serde = { workspace = true }
 serde_json = { workspace = true }
 log = { workspace = true }
 image = { workspace = true }
+# Local: reads family names of the user's installed fonts (same version egui already uses).
+skrifa = "0.44"
 
 [dev-dependencies]
 egui_kittest = { workspace = true, features = ["wgpu", "snapshot"] }

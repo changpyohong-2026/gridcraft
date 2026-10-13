@@ -688,6 +688,15 @@ fn font_combo(app: &mut SheetApp, ui: &mut Ui, st: &Style) {
     let mut name = st.font.name.clone();
     let before = name.clone();
     egui::ComboBox::from_id_salt("font_name").width(150.0).selected_text(egui::RichText::new(&name).font(theme::ui_font(12.5))).show_ui(ui, |ui| {
+        // The user's own installed fonts first, then the built-in names.
+        let user = theme::user_doc_fonts();
+        for (f, _) in user {
+            let fam = theme::cell_family(f, false, false);
+            ui.selectable_value(&mut name, f.clone(), egui::RichText::new(f.as_str()).font(egui::FontId::new(14.0, fam)));
+        }
+        if !user.is_empty() {
+            ui.separator();
+        }
         for f in FONTS {
             let fam = theme::cell_family(f, false, false);
             ui.selectable_value(&mut name, f.to_string(), egui::RichText::new(*f).font(egui::FontId::new(14.0, fam)));
