@@ -84,6 +84,9 @@ pub struct GridState {
     /// Page ranges for Page Break Preview, cached per (doc uid, revision, sheet).
     pub pages: Option<((u64, u64, usize), Vec<(RangeRef, u32)>)>,
     pub header_menu: Option<(Pos2, bool)>,
+    /// Local: text that a just-handled key also produces (" " after Shift+Space, "=" after Alt+=)
+    /// and the pass it was set in; dropped if it arrives this pass or the next one.
+    pub swallow_text: Option<(&'static str, u64)>,
 }
 
 impl GridState {
@@ -1065,7 +1068,8 @@ fn interact(app: &mut SheetApp, ui: &mut egui::Ui, resp: &egui::Response, geo: &
         }
     }
     // Objects (charts, pictures, shapes) take clicks first.
-    if resp.drag_started() || resp.clicked() {
+    // Local: only the primary button (and no keyboard fake click) picks or drags.
+    if resp.drag_started_by(egui::PointerButton::Primary) || resp.clicked_by(egui::PointerButton::Primary) {
         if let Some(p) = pos
             && let Some((kind, id, rect)) = crate::chartview::hit(app, geo, sh, p)
         {
@@ -1073,7 +1077,7 @@ fn interact(app: &mut SheetApp, ui: &mut egui::Ui, resp: &egui::Response, geo: &
             if kind == "chart" && resp.double_clicked() {
                 app.grid.pane = Some("formatChart".into());
             }
-            if resp.drag_started() {
+            if resp.drag_started_by(egui::PointerButton::Primary) {
                 let a = object_anchor(sh, kind, id);
                 let resize = (p - rect.right_bottom()).length() < 10.0;
                 if let Some(a) = a {
@@ -1081,13 +1085,16 @@ fn interact(app: &mut SheetApp, ui: &mut egui::Ui, resp: &egui::Response, geo: &
                 }
             }
             return;
-        } else if resp.clicked() || resp.drag_started() {
+        } else if resp.clicked_by(egui::PointerButton::Primary) || resp.drag_started_by(egui::PointerButton::Primary) {
             app.selected_chart = None;
         }
     }
 
-    // Press: decide the drag mode.
-    if resp.drag_started() || (resp.clicked() && app.grid.drag == Drag::None) {
+    // Press: decide the drag mode. Local: primary button only — a right-button drag must not
+    // select, fill or move (right-click is handled below), and egui's Space/Enter "fake click"
+    // on the focused grid must not select the cell under the pointer (Shift+Space, Enter).
+    let primary_start = resp.drag_started_by(egui::PointerButton::Primary);
+    if primary_start || (resp.clicked_by(egui::PointerButton::Primary) && app.grid.drag == Drag::None) {
         // Where the press began (a drag is only recognised after the pointer has moved).
         let Some(p) = pointer.press_origin().or(pos) else { return };
         if in_corner {
@@ -1155,7 +1162,7 @@ fn interact(app: &mut SheetApp, ui: &mut egui::Ui, resp: &egui::Response, geo: &
             app.grid.drag = Drag::Fill { target: None };
             return;
         }
-        if on_border(cur_rect, p) && resp.drag_started() {
+        if on_border(cur_rect, p) && primary_start {
             app.grid.drag = Drag::Move { grab: c, to: None };
             return;
         }
@@ -1183,12 +1190,12 @@ fn interact(app: &mut SheetApp, ui: &mut egui::Ui, resp: &egui::Response, geo: &
             let _ = app.session.run("selection.set", json!({"range": ranges.join(","), "active": c.a1()}));
         } else {
             let _ = app.session.run("selection.set", json!({"cell": c.a1()}));
-            if resp.clicked() && wb.styles.get(sh.style_id(c)).num_fmt.as_str() == "checkbox" {
+            if resp.clicked_by(egui::PointerButton::Primary) && wb.styles.get(sh.style_id(c)).num_fmt.as_str() == "checkbox" {
                 let _ = app.run("cell.toggleCheckbox", json!({"cell": c.a1()}));
             }
             // A click on a hyperlink's text follows it (like Excel); elsewhere in the cell selects.
             if let Some(h) = sh.hyperlinks.get(&c).cloned()
-                && resp.clicked()
+                && resp.clicked_by(egui::PointerButton::Primary)
                 && !mods.any()
             {
                 let r = geo.cell_rect(sh, c);
@@ -1203,7 +1210,7 @@ fn interact(app: &mut SheetApp, ui: &mut egui::Ui, resp: &egui::Response, geo: &
     }
 
     // Dragging.
-    if resp.dragged()
+    if resp.dragged_by(egui::PointerButton::Primary)
         && let Some(p) = pos
     {
         // Auto-scroll near edges.
@@ -1395,7 +1402,7 @@ fn interact(app: &mut SheetApp, ui: &mut egui::Ui, resp: &egui::Response, geo: &
     // Only a real pointer click or drag takes focus: `clicked()` is also true for Space/Enter on
     // the focused grid (egui's keyboard fake click), and re-requesting focus interrupts the input
     // method (see `crate::focus_quietly`, and wordcraft 3c657a5 for the same fix).
-    if resp.clicked_by(egui::PointerButton::Primary) || resp.drag_started() {
+    if resp.clicked_by(egui::PointerButton::Primary) || resp.drag_started_by(egui::PointerButton::Primary) {
         crate::focus_quietly(&ctx, resp.id, resp.layer_id);
     }
     keyboard(app, &ctx, resp, geo, sh);
@@ -1572,10 +1579,26 @@ fn keyboard(app: &mut SheetApp, ctx: &egui::Context, resp: &egui::Response, geo:
         m.set_focus_lock_filter(resp.id, egui::EventFilter { tab: true, horizontal_arrows: true, vertical_arrows: true, escape: true })
     });
     let events = ctx.input(|i| i.events.clone());
+    // egui-winit turns Ctrl+(Shift/Alt+)X/C/V into Cut/Copy/Paste events without modifiers; the
+    // held modifiers tell Ctrl+Shift+X (Strikethrough) and Ctrl+Alt+V (Paste Special) apart.
+    let held = ctx.input(|i| i.modifiers);
+    let pass = ctx.cumulative_pass_nr();
+    if app.grid.swallow_text.is_some_and(|(_, n)| pass > n + 1) {
+        app.grid.swallow_text = None;
+    }
     let page = ((geo.cells.height() / geo.z) / sh.default_row_height).floor().max(1.0) as i64;
     for ev in events {
         let ev_copy = ev.clone();
+        // Local: drop the text a shortcut key also typed (Shift+Space " ", Alt+= "=").
+        if let egui::Event::Text(t) | egui::Event::Ime(egui::ImeEvent::Commit(t)) = &ev
+            && app.grid.swallow_text.is_some_and(|(w, _)| w == t)
+        {
+            app.grid.swallow_text = None;
+            continue;
+        }
         match ev {
+            egui::Event::Cut if held.shift => app.run_or_alert("home.strikethrough", json!({})),
+            egui::Event::Paste(_) if held.alt => app.open_dialog("pasteSpecial", json!({})),
             egui::Event::Copy => {
                 if let Ok(r) = app.run("edit.copy", json!({}))
                     && let Some(t) = r.get("text").and_then(|t| t.as_str())
@@ -1626,18 +1649,15 @@ fn keyboard(app: &mut SheetApp, ctx: &egui::Context, resp: &egui::Response, geo:
                     Key::Home if cmd => {
                         let r = sh.freeze.map(|f| f.0).unwrap_or(0);
                         let c = sh.freeze.map(|f| f.1).unwrap_or(0);
-                        let _ = app.session.run("selection.set", json!({"cell": CellRef::new(r, c).a1()}));
-                        app.grid.ensure_visible = true;
+                        go_or_extend(app, CellRef::new(r, c), shift);
                     }
                     Key::End if cmd => {
                         let end = sh.used_range().map(|u| u.end).unwrap_or_default();
-                        let _ = app.session.run("selection.set", json!({"cell": end.a1()}));
-                        app.grid.ensure_visible = true;
+                        go_or_extend(app, end, shift);
                     }
                     Key::Home => {
                         let a = app.session.active().map(|d| d.selection.active).unwrap_or_default();
-                        let _ = app.session.run("selection.set", json!({"cell": CellRef::new(a.row, 0).a1()}));
-                        app.grid.ensure_visible = true;
+                        go_or_extend(app, CellRef::new(a.row, 0), shift);
                     }
                     Key::Enter => {
                         if m.alt || m.ctrl {
@@ -1660,9 +1680,21 @@ fn keyboard(app: &mut SheetApp, ctx: &egui::Context, resp: &egui::Response, geo:
                         app.session.clipboard = None;
                         app.session.format_painter = None;
                     }
-                    Key::Space if !cmd && !shift && is_checkbox(sh, app) => app.run_or_alert("cell.toggleCheckbox", json!({})),
+                    Key::Space if !cmd && !shift && is_checkbox(sh, app) => {
+                        app.run_or_alert("cell.toggleCheckbox", json!({}));
+                        app.grid.swallow_text = Some((" ", pass));
+                    }
                     Key::Space if cmd && !shift => app.run_or_alert("selection.column", json!({})),
-                    Key::Space if shift && !cmd => app.run_or_alert("selection.row", json!({})),
+                    Key::Space if shift && !cmd => {
+                        app.run_or_alert("selection.row", json!({}));
+                        app.grid.swallow_text = Some((" ", pass));
+                    }
+                    // Local: Alt+= AutoSum (Excel); the "=" it also types must not start an edit.
+                    Key::Equals if m.alt && !cmd => {
+                        app.run_or_alert("formulas.autoSum", json!({}));
+                        app.grid.ensure_visible = true;
+                        app.grid.swallow_text = Some(("=", pass));
+                    }
                     Key::F9 => app.run_or_alert("formulas.calculateNow", json!({})),
                     Key::F4 if !cmd => {}
                     _ if cmd => crate::ribbon::shortcut(app, key, m),
@@ -1672,6 +1704,20 @@ fn keyboard(app: &mut SheetApp, ctx: &egui::Context, resp: &egui::Response, geo:
             _ => {}
         }
     }
+}
+
+/// Moves to `to`, or with Shift extends the selection from its anchor to `to` (active cell kept).
+fn go_or_extend(app: &mut SheetApp, to: CellRef, extend: bool) {
+    let sel = app.session.active().map(|d| d.selection.clone()).unwrap_or_default();
+    if extend {
+        let _ = app.session.run("selection.set", json!({"range": RangeRef::new(sel.anchor, to).a1(), "active": sel.active.a1()}));
+        if let Some(d) = app.session.active_mut() {
+            d.selection.anchor = sel.anchor;
+        }
+    } else {
+        let _ = app.session.run("selection.set", json!({"cell": to.a1()}));
+    }
+    app.grid.ensure_visible = true;
 }
 
 fn in_cell_editor(app: &mut SheetApp, ui: &mut egui::Ui, geo: &Geo, sh: &Sheet, wb: &Workbook) {
