@@ -211,7 +211,7 @@ Circle Invalid Data	잘못된 데이터 표시
 Circular References	순환 참조
 Clear	지우기
 Clear All	모두 지우기
-Clear Comments	메모 지우기
+Clear Comments	댓글 지우기
 Clear Comments and Notes	댓글 및 메모 지우기
 Clear Contents	내용 지우기
 Clear Filter	필터 해제
@@ -249,9 +249,10 @@ Comma Style	쉼표 스타일
 Comma [0]	쉼표 [0]
 Command\nPalette	명령\n팔레트
 Comment	댓글
+Comment:	설명:
 Comments	댓글
-Comments and notes	메모 및 노트
-Comments pane	메모 창
+Comments and notes	댓글 및 메모
+Comments pane	댓글 창
 Commits	커밋
 Compact	압축 형식
 Company	회사
@@ -333,7 +334,7 @@ Delete\nChart	차트\n삭제
 Delete Cells	셀 삭제
 Delete Cells…	셀 삭제…
 Delete Chart	차트 삭제
-Delete Comment	메모 삭제
+Delete Comment	댓글 삭제
 Delete Level	기준 삭제
 Delete Name	이름 삭제
 Delete Object	개체 삭제
@@ -790,7 +791,7 @@ Neutral	보통
 New	새로 만들기
 New\nComment	새 댓글
 New Cell Style	새 셀 스타일
-New Comment	새 메모
+New Comment	새 댓글
 New Formatting Rule	새 서식 규칙
 New Macro	새 매크로
 New Name	새 이름
@@ -813,7 +814,7 @@ No Border	테두리 없음
 No Calculation	계산 없음
 No Color	색 없음
 No Fill	채우기 없음
-No comments on this sheet yet. Select a cell and choose New Comment.	이 시트에 아직 메모가 없습니다. 셀을 선택하고 새 메모를 선택하세요.
+No comments on this sheet yet. Select a cell and choose New Comment.	이 시트에 아직 댓글이 없습니다. 셀을 선택하고 새 댓글을 선택하세요.
 No contributor data was built into this copy.	이 빌드에는 기여자 데이터가 포함되어 있지 않습니다.
 No model credits were built into this copy.	이 빌드에는 모델 기여 정보가 포함되어 있지 않습니다.
 No names defined	정의된 이름 없음
@@ -1082,7 +1083,7 @@ Show	표시
 Show\nComments	댓글\n표시
 Show All Notes	모든 메모 표시
 Show Changes	변경 내용 표시
-Show Comments	메모 표시
+Show Comments	댓글 표시
 Show Detail	세부 정보 표시
 Show Formulas	수식 표시
 Show Scenario	시나리오 표시
