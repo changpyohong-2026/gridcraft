@@ -70,6 +70,7 @@ Add Chart\nElement	차트\n요소 추가
 Add Chart Element	차트 요소 추가
 Add Field	필드 추가
 Add Level	기준 추가
+Add Scenario	시나리오 추가
 Add Watch (active cell)	조사식 추가(활성 셀)
 Add footer	바닥글 추가
 Add header	머리글 추가
@@ -111,6 +112,7 @@ At each change in (column letter)	그룹화할 항목(열 문자)
 Author	만든 이
 Auto	자동
 Auto Fill Options	자동 채우기 옵션
+AutoFill	자동 채우기
 AutoFit Column Width	열 너비 자동 맞춤
 AutoFit Row Height	행 높이 자동 맞춤
 AutoSave	자동 저장
@@ -191,6 +193,7 @@ Changes	변경 내용
 Chart\nTitle	차트\n제목
 Chart Design	차트 디자인
 Chart Layouts	차트 레이아웃
+Chart Properties	차트 속성
 Chart Styles	차트 스타일
 Chart Title	차트 제목
 Chart Type	차트 종류
@@ -330,6 +333,7 @@ Delete Comment	메모 삭제
 Delete Level	기준 삭제
 Delete Name	이름 삭제
 Delete Object	개체 삭제
+Delete PivotTable	피벗 테이블 삭제
 Delete Scenario	시나리오 삭제
 Delete Script	스크립트 삭제
 Delete Sheet	시트 삭제
@@ -407,6 +411,7 @@ Excel Workbook (*.xlsx)	Excel 통합 문서 (*.xlsx)
 Executive	이그제큐티브
 Expand dialog	대화 상자 확장
 Expand formula bar	수식 입력줄 확장
+Expand/Collapse Field	필드 확장/축소
 Expected URL	URL이 필요합니다
 Expected \end after environment body	환경 본문 뒤에 \end 가 필요합니다
 Expected \right after \left	\left 뒤에 \right 가 필요합니다
@@ -422,6 +427,7 @@ Explanatory Text	설명 텍스트
 Export	내보내기
 Export as CSV	CSV로 내보내기
 Export as CSV…	CSV로 내보내기…
+Export as PDF	PDF로 내보내기
 Export as Web Page (.html)…	웹 페이지(.html)로 내보내기…
 Export to PDF	PDF로 내보내기
 Extend Selection	선택 영역 확장
@@ -441,6 +447,7 @@ Fill Down	아래쪽 채우기
 Fill Formatting Only	서식만 채우기
 Fill Left	왼쪽 채우기
 Fill Months	월 단위 채우기
+Fill Range With Input	입력값으로 범위 채우기
 Fill Right	오른쪽 채우기
 Fill Series	연속 데이터 채우기
 Fill Up	위쪽 채우기
@@ -448,6 +455,7 @@ Fill Weekdays	평일 단위 채우기
 Fill Without Formatting	서식 없이 채우기
 Fill Years	연 단위 채우기
 Filter	필터
+Filter Column	열 필터링
 Filter Items	항목 필터링
 Filter by Selected Cell's Value	선택한 셀 값으로 필터링
 Filters	필터
@@ -609,6 +617,7 @@ Insert	삽입
 Insert\nFunction	함수\n삽입
 Insert Cells	셀 삽입
 Insert Cells…	셀 삽입…
+Insert Chart	차트 삽입
 Insert Copied Cells	복사한 셀 삽입
 Insert Copied Cells…	복사한 셀 삽입…
 Insert Cut Cells	잘라낸 셀 삽입
@@ -849,6 +858,7 @@ Percentage	백분율
 Percentile	백분위수
 Pick From Drop-down List	드롭다운 목록에서 선택
 Pick From List	목록에서 선택
+Picture	그림
 Picture file path (PNG or JPEG)	그림 파일 경로(PNG 또는 JPEG)
 Picture in cell	셀 안의 그림
 Pictures	그림
@@ -859,6 +869,7 @@ PivotTable	피벗 테이블
 PivotTable Analyze	피벗 테이블 분석
 PivotTable Design	피벗 테이블 디자인
 PivotTable Fields	피벗 테이블 필드
+PivotTable Layout	피벗 테이블 레이아웃
 PivotTable Styles	피벗 테이블 스타일
 PivotTables	피벗 테이블
 Platform	플랫폼
@@ -877,6 +888,7 @@ Print Area	인쇄 영역
 Print Entire Workbook	전체 통합 문서 인쇄
 Print Gridlines	눈금선 인쇄
 Print Headings	머리글 인쇄
+Print Preview	인쇄 미리 보기
 Print Selection	선택 영역 인쇄
 Print Titles	인쇄 제목
 Print What	인쇄할 내용
@@ -986,6 +998,7 @@ Scatter or Bubble	분산형 또는 거품형
 Scatter with Lines	직선이 있는 분산형
 Scenario Manager	시나리오 관리자
 Scenario Manager…	시나리오 관리자…
+Scenario Summary	시나리오 요약
 Scientific	과학
 Scope	범위
 Scope (Workbook or sheet name)	범위(통합 문서 또는 시트 이름)
@@ -1019,6 +1032,7 @@ Series	연속 데이터
 Series in	방향
 Series…	연속 데이터…
 Set Print Area	인쇄 영역 설정
+Set Values	값 설정
 Set cell	수식 셀
 Shape Fill	도형 채우기
 Shape Outline	도형 윤곽선
@@ -1178,6 +1192,7 @@ Top margin (in)	위쪽 여백(인치)
 Top/Bottom Rules	상위/하위 규칙
 Total	합계
 Total Row	요약 행
+Totals Function	요약 함수
 Trace Dependents	종속 셀 추적
 Trace Error	오류 추적
 Trace Precedents	선행 셀 추적
