@@ -39,6 +39,10 @@ pub struct EditState {
     pub completion: Option<String>,
     /// Move the caret to the end on the next frame.
     pub caret_to_end: bool,
+    /// Editing was started by an input-method event (a Hangul/CJK composition) on the grid: the
+    /// in-cell editor takes focus *before* it is drawn this frame, without interrupting the input
+    /// method, and handles that composition itself (see `crate::focus_quietly`).
+    pub ime_handoff: bool,
 }
 
 impl EditState {
@@ -59,6 +63,7 @@ impl EditState {
             sync_caret: true,
             caret_to_end: true,
             completion: None,
+            ime_handoff: false,
         }
     }
 

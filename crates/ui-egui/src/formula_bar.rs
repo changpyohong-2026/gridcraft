@@ -142,6 +142,15 @@ fn name_box(app: &mut SheetApp, ui: &mut egui::Ui, t: &Tokens) {
 pub fn editor_widget(app: &mut SheetApp, ui: &mut egui::Ui, id: egui::Id, font: FontId, multiline: bool, width: f32) {
     let Some(mut ed) = app.editor.take() else { return };
     let mine = ed.from_formula_bar == (id == egui::Id::new("gridcraft.formula_bar"));
+    // Editing started from an input-method event on the grid: take focus before the TextEdit is
+    // drawn, without interrupting the input method, so the TextEdit itself handles this frame's
+    // composition (preedit/commit) and keeps composing; its caret is not overwritten afterwards.
+    if mine && ed.ime_handoff {
+        crate::focus_quietly(ui.ctx(), id, ui.layer_id());
+        ed.ime_handoff = false;
+        ed.request_focus = false;
+        ed.sync_caret = false;
+    }
     // Keys the editor handles itself (before the TextEdit sees them), only where it has focus.
     let focused = ui.ctx().memory(|m| m.focused());
     let has_focus = focused == Some(id) || (mine && (ed.request_focus || focused.is_none()));
@@ -268,7 +277,8 @@ pub fn editor_widget(app: &mut SheetApp, ui: &mut egui::Ui, id: egui::Id, font: 
     let synced = mine && (ed.request_focus || ed.sync_caret);
     if synced {
         if ed.request_focus {
-            resp.request_focus();
+            // Not `resp.request_focus()`: that interrupts the input method (see `focus_quietly`).
+            crate::focus_quietly(ui.ctx(), id, ui.layer_id());
         }
         ed.request_focus = false;
         ed.sync_caret = false;

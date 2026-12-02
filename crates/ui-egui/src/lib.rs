@@ -478,6 +478,34 @@ impl SheetApp {
     }
 }
 
+/// Gives keyboard focus to `id` without interrupting the input method.
+///
+/// `Memory::request_focus` always calls `interrupt_ime` (egui 0.36.2 `memory/mod.rs:918-921`),
+/// which makes egui-winit toggle `set_ime_allowed` off and on (egui-winit 0.36.2 `lib.rs:1156-1162`);
+/// on X11 winit then destroys and recreates the input context (winit 0.30.13
+/// `x11/ime/mod.rs:197-213`), dropping an ongoing Hangul composition and the input method's
+/// Hangul/English state. Focus handed over through `FocusDirection::Next` is assigned in
+/// `Focus::interested_in_focus` without that interrupt (egui 0.36.2 `memory/mod.rs:647-700`):
+/// with nothing focused and the direction `Next`, the next widget that registers interest gets it.
+/// Takes effect immediately, so a widget drawn after this call already has focus this frame.
+pub fn focus_quietly(ctx: &egui::Context, id: egui::Id, layer: egui::LayerId) {
+    ctx.memory_mut(|m| {
+        if m.focused() == Some(id) {
+            return;
+        }
+        if let Some(f) = m.focused() {
+            m.surrender_focus(f);
+        }
+        m.move_focus(egui::FocusDirection::Next);
+        m.interested_in_focus(id, layer);
+        if m.focused() != Some(id) {
+            // A modal layer refused it: fall back to the ordinary request.
+            m.move_focus(egui::FocusDirection::None);
+            m.request_focus(id);
+        }
+    });
+}
+
 /// Strips the engine's error prefixes for message boxes.
 pub fn clean_error(e: &str) -> String {
     if let Some(rest) = e.split_once("`: ").map(|(_, r)| r) {

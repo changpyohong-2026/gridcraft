@@ -1386,8 +1386,11 @@ fn interact(app: &mut SheetApp, ui: &mut egui::Ui, resp: &egui::Response, geo: &
         }
     }
 
-    if resp.clicked() || resp.drag_started() {
-        resp.request_focus();
+    // Only a real pointer click or drag takes focus: `clicked()` is also true for Space/Enter on
+    // the focused grid (egui's keyboard fake click), and re-requesting focus interrupts the input
+    // method (see `crate::focus_quietly`, and wordcraft 3c657a5 for the same fix).
+    if resp.clicked_by(egui::PointerButton::Primary) || resp.drag_started() {
+        crate::focus_quietly(&ctx, resp.id, resp.layer_id);
     }
     keyboard(app, &ctx, resp, geo, sh);
 }
@@ -1500,27 +1503,73 @@ fn select_ranges(app: &mut SheetApp, r: RangeRef, add: bool, active: CellRef) {
     let _ = app.session.run("selection.set", json!({"range": ranges.join(","), "active": active.a1()}));
 }
 
+/// Asks the platform to route keystrokes through the input method while the grid owns keyboard
+/// input on an idle selected cell. egui-winit enables IME only in frames where some widget
+/// publishes `PlatformOutput::ime` (egui-winit 0.36.2 `lib.rs:1138-1153`); without this the
+/// first key of a Hangul syllable arrives as a Latin `Event::Text` and starts the edit, and the
+/// input method only composes from the second key on. Published on every focused frame (not
+/// in response to a key), since winit applies it at the end of the frame. Port of upstream
+/// gridcraft `grid/keyboard.rs` `request_grid_ime`, adapted to egui 0.36 (no IME generation).
+fn request_grid_ime(app: &SheetApp, ctx: &egui::Context, resp: &egui::Response, geo: &Geo, sh: &Sheet) {
+    if !ctx.memory(|m| m.owns_ime_events(resp.id)) {
+        return;
+    }
+    let Some(d) = app.session.active() else { return };
+    let active = d.selection.active;
+    let rect = match sh.merge_at(active) {
+        Some(m) => geo.range_rect(sh, m),
+        None => geo.cell_rect(sh, active),
+    };
+    let cursor_rect = Rect::from_min_size(rect.min, vec2(1.0, rect.height()));
+    ctx.output_mut(|o| {
+        o.ime = Some(egui::output::IMEOutput { purpose: egui::IMEPurpose::Normal, rect, cursor_rect, should_interrupt_composition: false });
+    });
+}
+
+/// An input-method event (non-empty preedit or commit) on an idle cell starts editing it, as
+/// typing does. The editor opens empty and takes focus quietly before it is drawn this frame
+/// (`EditState::ime_handoff`), so its TextEdit receives this same event and every later one:
+/// the composition shows in the cell from the first jamo, a commit inserts its text once, and a
+/// preedit that follows a commit in the same frame (Hangul: Commit("한") then Preedit("ㄱ")) is
+/// kept. Events before `ev` in this frame were already handled by the grid and are removed so
+/// the TextEdit does not act on them twice.
+fn start_ime_edit(app: &mut SheetApp, ctx: &egui::Context, ev: &egui::Event) {
+    app.begin_edit(Some(String::new()), false);
+    let Some(ed) = app.editor.as_mut() else { return };
+    ed.ime_handoff = true;
+    ed.request_focus = false;
+    ed.sync_caret = false;
+    ed.caret = 0;
+    ctx.input_mut(|i| {
+        if let Some(n) = i.events.iter().position(|e| e == ev) {
+            i.events.drain(..n);
+        }
+    });
+}
+
 /// Grid keyboard handling when no text field has focus.
 fn keyboard(app: &mut SheetApp, ctx: &egui::Context, resp: &egui::Response, geo: &Geo, sh: &Sheet) {
     // Focus left on an editor that no longer exists goes back to the grid.
     let stale = [egui::Id::new("gridcraft.cell_editor"), egui::Id::new("gridcraft.formula_bar")];
     if app.editor.is_none() && ctx.memory(|m| m.focused()).is_some_and(|f| stale.contains(&f)) {
-        resp.request_focus();
+        crate::focus_quietly(ctx, resp.id, resp.layer_id);
     }
     let other_focus = ctx.memory(|m| m.focused()).is_some_and(|f| f != resp.id && !(app.editor.is_none() && stale.contains(&f)));
     if app.editor.is_some() || app.dialog.is_some() || other_focus || app.message.is_some() {
         return;
     }
     if ctx.memory(|m| m.focused()).is_none() {
-        resp.request_focus();
+        crate::focus_quietly(ctx, resp.id, resp.layer_id);
     }
     // The grid owns arrows, Tab and Escape (egui would otherwise move focus between widgets).
     ctx.memory_mut(|m| {
         m.set_focus_lock_filter(resp.id, egui::EventFilter { tab: true, horizontal_arrows: true, vertical_arrows: true, escape: true })
     });
+    request_grid_ime(app, ctx, resp, geo, sh);
     let events = ctx.input(|i| i.events.clone());
     let page = ((geo.cells.height() / geo.z) / sh.default_row_height).floor().max(1.0) as i64;
     for ev in events {
+        let ev_copy = ev.clone();
         match ev {
             egui::Event::Copy => {
                 if let Ok(r) = app.run("edit.copy", json!({}))
@@ -1537,6 +1586,12 @@ fn keyboard(app: &mut SheetApp, ctx: &egui::Context, resp: &egui::Response, geo:
                 }
             }
             egui::Event::Paste(text) => app.run_or_alert("edit.paste", json!({"text": text})),
+            egui::Event::Ime(egui::ImeEvent::Preedit { text, .. } | egui::ImeEvent::Commit(text))
+                if !text.is_empty() && text != "\n" && text != "\r" =>
+            {
+                start_ime_edit(app, ctx, &ev_copy);
+                return;
+            }
             egui::Event::Text(text) => {
                 if text.chars().all(|c| !c.is_control()) && !text.is_empty() {
                     app.begin_edit(Some(text), false);
