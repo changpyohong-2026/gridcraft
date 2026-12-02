@@ -599,4 +599,30 @@ mod tests {
             assert!(missing.is_empty(), "{fam:?} misses {missing:?}");
         }
     }
+
+    /// Negative control: without the appended face, the interface and cell families have no
+    /// Hangul on this machine (the user's interface override fonts, Carlito/Liberation/DejaVu and
+    /// egui's defaults lack it), so the fallback is what makes Korean draw.
+    #[test]
+    fn without_the_fallback_ui_and_cells_lack_hangul() {
+        if hangul_font().is_none() {
+            return;
+        }
+        let mut defs = font_definitions();
+        for chain in defs.families.values_mut() {
+            chain.retain(|k| k != HANGUL_FONT);
+        }
+        let ctx = egui::Context::default();
+        ctx.set_fonts(defs);
+        for _ in 0..2 {
+            let mut out = ctx.run_ui(egui::RawInput::default(), |_| {});
+            out.textures_delta.clear();
+        }
+        for fam in [UI, CELL] {
+            let id = FontId::new(14.0, FontFamily::Name(fam.into()));
+            let has = ctx.fonts_mut(|f| f.has_glyph(&id, '\u{D55C}'));
+            eprintln!("{fam} without fallback has 한: {has}");
+            assert!(!has, "{fam} would draw 한 without the fallback; the test no longer shows the fallback is needed");
+        }
+    }
 }

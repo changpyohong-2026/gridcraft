@@ -8,6 +8,7 @@
  Cancel 	 취소
 $ English (United States)	$ 영어(미국)
 % of Grand Total	총합계 비율
+% of all commits	전체 커밋 중 %
 (Blanks)	(필드 값 없음)
 (No suggestions)	(추천 단어 없음)
 (Select All)	(모두 선택)
@@ -132,6 +133,8 @@ Bar	세로줄
 Before sheet (position, 0 = first)	다음 시트의 앞으로(위치, 0 = 처음)
 Below Average	평균 미만
 Between	다음 값의 사이에 있음
+Binary assets added	추가된 바이너리 에셋
+Binary assets removed	삭제된 바이너리 에셋
 Blank workbook	새 통합 문서
 Blanks	빈 셀
 Blue	파랑
@@ -249,6 +252,7 @@ Comment	댓글
 Comments	댓글
 Comments and notes	메모 및 노트
 Comments pane	메모 창
+Commits	커밋
 Compact	압축 형식
 Company	회사
 Compatibility	호환성
@@ -351,11 +355,13 @@ Diagram	다이어그램
 Different First Page	첫 페이지를 다르게 지정
 Different Odd & Even Pages	짝수와 홀수 페이지를 다르게 지정
 Display	표시
+Display name	표시 이름
 Display options for this workbook	이 통합 문서의 표시 옵션
 Display theme	표시 테마
 Distinct Count	고유 개수
 Distributed	균등 분할
 Divide	나누기
+Do you want to save the changes you made to {}?	{}의 변경 내용을 저장하시겠습니까?
 Don't Save	저장 안 함
 Double	이중 실선
 Double Accounting	이중 실선(회계용)
@@ -468,7 +474,9 @@ Find Next	다음 찾기
 Find and Replace	찾기 및 바꾸기
 Find what	찾을 내용
 Find…	찾기…
+First	첫 번째
 First Column	첫째 열
+First commit	첫 번째 커밋
 First slice angle	첫째 조각의 각도
 Fit Sheet on One Page	한 페이지에 시트 맞추기
 Fit selection	선택 영역에 맞춤
@@ -545,6 +553,7 @@ Goal Seek	목표값 찾기
 Goal Seek…	목표값 찾기…
 Good	좋음
 Good, Bad and Neutral	좋음, 나쁨 및 보통
+Grab bag	모아 보기
 Gradebook	성적표
 Grand Totals	총합계
 Greater Than	보다 큼
@@ -654,8 +663,10 @@ Landscape	가로
 Language	언어
 Largest to Smallest	가장 큰 값에서 가장 작은 값으로
 Lasso Select	올가미 선택
+Last	마지막
 Last Column	마지막 열
 Last cell	마지막 데이터 셀
+Last commit	최근 커밋
 Last month	지난달
 Last week	지난주
 Layout	레이아웃
@@ -677,10 +688,14 @@ Light Blue	연한 파랑
 Light Red Fill	연한 빨강 채우기
 Light Red Fill with Dark Red Text	연한 빨강 채우기 및 진한 빨강 텍스트
 Line	줄
+Line delta	줄 증감
 Line or Area	꺾은선형 또는 영역형
 Line with Markers	표식이 있는 꺾은선형
 Linear	선형
 Linear Trend	선형 추세
+Lines +/−	줄 +/−
+Lines added	추가된 줄
+Lines deleted	삭제된 줄
 Link	링크
 Link to (web address, e-mail or Sheet!A1)	연결 대상(웹 주소, 전자 메일 또는 Sheet!A1)
 Linked Cell	연결된 셀
@@ -724,6 +739,7 @@ Medium	보통
 Merge & Center	병합하고 가운데 맞춤
 Merge Across	행 방향 병합
 Merge Cells	셀 병합
+Merged PRs	병합된 PR
 Middle\nAlign	가운데\n맞춤
 Middle Align	가운데 맞춤
 Midpoint	중간점
@@ -731,6 +747,7 @@ Min	최소
 Minimize	최소화
 Minimum	최소값
 Minimum / Source / Formula	최소값 / 원본 / 수식
+Model	모델
 Models	모델
 Modified	수정한 날짜
 Month	월
@@ -764,6 +781,7 @@ My data has headers	머리글 포함
 My list has headers	내 데이터에 머리글 표시
 Name	이름
 Name\nManager	이름\n관리자
+Name (A–Z)	이름순(A–Z)
 Name Box	이름 상자
 Name Manager	이름 관리자
 Name:	이름:
@@ -796,6 +814,8 @@ No Calculation	계산 없음
 No Color	색 없음
 No Fill	채우기 없음
 No comments on this sheet yet. Select a cell and choose New Comment.	이 시트에 아직 메모가 없습니다. 셀을 선택하고 새 메모를 선택하세요.
+No contributor data was built into this copy.	이 빌드에는 기여자 데이터가 포함되어 있지 않습니다.
+No model credits were built into this copy.	이 빌드에는 모델 기여 정보가 포함되어 있지 않습니다.
 No names defined	정의된 이름 없음
 No recent workbooks yet.	최근 통합 문서가 아직 없습니다.
 No workbook is open.	열려 있는 통합 문서가 없습니다.
@@ -829,6 +849,7 @@ Output	출력
 Outside Borders	바깥쪽 테두리
 Oval	타원
 PDF (*.pdf)	PDF 파일 (*.pdf)
+PRs	PR
 Page\nLayout	페이지\n레이아웃
 Page\nNumber	페이지\n번호
 Page Break\nPreview	페이지 나누기\n미리 보기
@@ -914,6 +935,7 @@ Radar	방사형
 Rank	순위
 Read Range	범위 읽기
 Ready	준비
+Real name	실명
 Reapply	다시 적용
 Recent	최근 항목
 Recently Used	최근 사용 항목
@@ -960,6 +982,7 @@ Resolve Thread	스레드 해결
 Resolved	해결됨
 Restore Down	이전 크기로 복원
 Return to the original worksheet to sort, or cancel.	정렬하려면 원래 시트로 돌아가거나 취소하세요.
+Reverse the order	순서 뒤집기
 Review	검토
 Right	오른쪽
 Right Border	오른쪽 테두리
@@ -985,6 +1008,7 @@ Save As…	다른 이름으로 저장…
 Save Changes?	변경 내용을 저장하시겠습니까?
 Save a Copy	사본 저장
 Save a Copy as Excel Workbook (.xlsx)…	Excel 통합 문서(.xlsx)로 사본 저장…
+Save a copy as .xlsx	.xlsx로 사본 저장
 Save as Web Page	웹 페이지로 저장
 Save as type	파일 형식
 Save the active sheet as comma-separated text.	활성 시트를 쉼표로 구분된 텍스트로 저장합니다.
@@ -1229,6 +1253,7 @@ Use a field's menu to move it between areas	필드 메뉴로 영역 사이를 �
 Use a formula to determine which cells to format	수식을 사용하여 서식을 지정할 셀 결정
 Use function	사용할 함수
 Use in Formula	수식에서 사용
+Username	사용자 이름
 Validation	유효성 검사
 Value	값
 Value Field Settings	값 필드 설정
@@ -1286,6 +1311,7 @@ Zoom to Selection	선택 영역 확대/축소
 \tag requires an argument	\tag 에는 인수가 필요합니다
 \verb assertion failed	\verb 검사에 실패했습니다
 and	그리고
+between	해당 범위
 dashed	파선
 dotted	점선
 double	이중 실선
@@ -1309,3 +1335,4 @@ with	서식:
 € Euro	€ 유로
 ↑  Sort Ascending	↑  오름차순 정렬
 ↓  Sort Descending	↓  내림차순 정렬
+−Bin	−Bin

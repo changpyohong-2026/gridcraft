@@ -76,7 +76,7 @@ fn comments(app: &mut SheetApp, ui: &mut Ui) {
                         app.run_or_alert("review.replyComment", json!({"cell": cell, "text": draft}));
                         draft.clear();
                     }
-                    if ui.small_button(if c.resolved { "Reopen" } else { "Resolve" }).clicked() {
+                    if ui.small_button(crate::i18n::tr(if c.resolved { "Reopen" } else { "Resolve" })).clicked() {
                         app.run_or_alert("review.resolveComment", json!({"cell": cell, "resolved": !c.resolved}));
                     }
                     if ui.small_button(crate::i18n::tr("Delete")).clicked() {

@@ -745,7 +745,7 @@ pub fn show(app: &mut SheetApp, ctx: &egui::Context) {
                     }
                 }
                 "saveChanges" => {
-                    ui.label(format!("Do you want to save the changes you made to {}?", d.values.get("title").and_then(Json::as_str).unwrap_or("this workbook")));
+                    ui.label(crate::i18n::tr("Do you want to save the changes you made to {}?").replace("{}", &d.values.get("title").and_then(Json::as_str).map(str::to_string).unwrap_or_else(|| crate::i18n::tr("this workbook"))));
                     ui.horizontal(|ui| {
                         if ui.button(crate::i18n::tr("Don't Save")).clicked() {
                             app.run_or_alert("file.close", json!({"force": true}));
@@ -881,7 +881,7 @@ fn form(ui: &mut egui::Ui, d: &mut Dialog, confirm: &mut bool, open: &mut bool) 
                         ui.label(egui::RichText::new(crate::i18n::tr(label)).strong());
                         let cur = d.values.get(key).and_then(Json::as_str).unwrap_or("").to_string();
                         for (val, text) in options {
-                            if ui.radio(cur == val, text).clicked() {
+                            if ui.radio(cur == val, crate::i18n::tr(text)).clicked() {
                                 d.values.insert(key.into(), json!(val));
                             }
                         }
@@ -923,7 +923,7 @@ fn about(ui: &mut egui::Ui, d: &mut Dialog) {
             ui.add_space(4.0);
             ui.label(crate::i18n::tr("A clean-room, open-source, Rust-native spreadsheet. Part of ArtCraft."));
             ui.hyperlink_to("getartcraft.com/apps/gridcraft", "https://getartcraft.com/apps/gridcraft");
-            ui.hyperlink_to("Join the ArtCraft Discord", "https://discord.gg/artcraft");
+            ui.hyperlink_to(crate::i18n::tr("Join the ArtCraft Discord"), "https://discord.gg/artcraft");
         }
     }
 }
@@ -1013,10 +1013,10 @@ fn format_cells(app: &mut SheetApp, ui: &mut egui::Ui, d: &mut Dialog, confirm: 
                 }
             });
             let mut indent = st.align.indent as f32;
-            ui.add(egui::Slider::new(&mut indent, 0.0..=15.0).text("Indent"));
+            ui.add(egui::Slider::new(&mut indent, 0.0..=15.0).text(crate::i18n::tr("Indent")));
             st.align.indent = indent as u8;
             let mut rot = if st.align.rotation == 255 { 0.0 } else { st.align.rotation as f32 };
-            ui.add(egui::Slider::new(&mut rot, -90.0..=90.0).text("Orientation (degrees)"));
+            ui.add(egui::Slider::new(&mut rot, -90.0..=90.0).text(crate::i18n::tr("Orientation (degrees)")));
             st.align.rotation = rot as i16;
             ui.checkbox(&mut st.align.wrap, crate::i18n::tr("Wrap text"));
             ui.checkbox(&mut st.align.shrink, crate::i18n::tr("Shrink to fit"));
@@ -1027,7 +1027,7 @@ fn format_cells(app: &mut SheetApp, ui: &mut egui::Ui, d: &mut Dialog, confirm: 
                     ui.selectable_value(&mut st.font.name, f.to_string(), *f);
                 }
             });
-            ui.add(egui::Slider::new(&mut st.font.size, 6.0..=72.0).text("Size"));
+            ui.add(egui::Slider::new(&mut st.font.size, 6.0..=72.0).text(crate::i18n::tr("Size")));
             ui.horizontal(|ui| {
                 ui.checkbox(&mut st.font.bold, crate::i18n::tr("Bold"));
                 ui.checkbox(&mut st.font.italic, crate::i18n::tr("Italic"));
@@ -1313,21 +1313,21 @@ fn sort(app: &mut SheetApp, ui: &mut egui::Ui, d: &mut Dialog, confirm: &mut boo
     let mut remove = None;
     for (i, lv) in levels.iter_mut().enumerate() {
         ui.horizontal(|ui| {
-            ui.label(if i == 0 { "Sort by" } else { "Then by" });
+            ui.label(crate::i18n::tr(if i == 0 { "Sort by" } else { "Then by" }));
             let mut col = lv["column"].as_str().unwrap_or("A").to_string();
             ui.add(egui::TextEdit::singleline(&mut col).desired_width(50.0));
             lv["column"] = json!(col.to_ascii_uppercase());
             let mut by = lv["by"].as_str().unwrap_or("values").to_string();
             egui::ComboBox::from_id_salt(("by", i))
-                .selected_text(match by.as_str() {
+                .selected_text(crate::i18n::tr(match by.as_str() {
                     "cellColor" => "Cell Color",
                     "fontColor" => "Font Color",
                     _ => "Cell Values",
-                })
+                }))
                 .show_ui(ui, |ui| {
-                    ui.selectable_value(&mut by, "values".into(), "Cell Values");
-                    ui.selectable_value(&mut by, "cellColor".into(), "Cell Color");
-                    ui.selectable_value(&mut by, "fontColor".into(), "Font Color");
+                    ui.selectable_value(&mut by, "values".into(), crate::i18n::tr("Cell Values"));
+                    ui.selectable_value(&mut by, "cellColor".into(), crate::i18n::tr("Cell Color"));
+                    ui.selectable_value(&mut by, "fontColor".into(), crate::i18n::tr("Font Color"));
                 });
             lv["by"] = json!(by);
             let mut desc = lv["order"].as_str() == Some("desc");

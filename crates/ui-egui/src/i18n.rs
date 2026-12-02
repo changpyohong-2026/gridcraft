@@ -53,18 +53,24 @@ impl Language {
     pub fn system() -> Language {
         #[cfg(not(target_arch = "wasm32"))]
         {
-            let first = |k: &str| std::env::var(k).ok().filter(|v| !v.is_empty() && v != "C" && v != "POSIX");
-            let tag = first("LANGUAGE")
-                .and_then(|v| v.split(':').next().map(str::to_string))
-                .or_else(|| first("LC_ALL"))
-                .or_else(|| first("LC_MESSAGES"))
-                .or_else(|| first("LANG"));
-            tag.and_then(|t| Language::parse(&t)).unwrap_or_default()
+            Language::from_env(|k| std::env::var(k).ok())
         }
         #[cfg(target_arch = "wasm32")]
         {
             Language::En
         }
+    }
+
+    /// [`Language::system`] over a variable lookup: `LANGUAGE`'s first entry, then `LC_ALL`,
+    /// `LC_MESSAGES`, `LANG` (empty, `C` and `POSIX` skipped); English when none parses.
+    pub fn from_env(get: impl Fn(&str) -> Option<String>) -> Language {
+        let first = |k: &str| get(k).filter(|v| !v.is_empty() && v != "C" && v != "POSIX");
+        let tag = first("LANGUAGE")
+            .and_then(|v| v.split(':').next().map(str::to_string))
+            .or_else(|| first("LC_ALL"))
+            .or_else(|| first("LC_MESSAGES"))
+            .or_else(|| first("LANG"));
+        tag.and_then(|t| Language::parse(&t)).unwrap_or_default()
     }
 }
 
@@ -193,6 +199,17 @@ mod tests {
         assert_eq!(Language::parse("en-US"), Some(Language::En));
         assert_eq!(Language::parse("ko"), Some(Language::Ko));
         assert_eq!(Language::parse("fr_FR"), None);
+    }
+
+    #[test]
+    fn system_language_from_locale_variables() {
+        let env = |pairs: &'static [(&'static str, &'static str)]| move |k: &str| pairs.iter().find(|(n, _)| *n == k).map(|(_, v)| v.to_string());
+        assert_eq!(Language::from_env(env(&[("LANG", "ko_KR.UTF-8")])), Language::Ko);
+        assert_eq!(Language::from_env(env(&[("LANGUAGE", "ko:en_US:en"), ("LANG", "en_US.UTF-8")])), Language::Ko);
+        assert_eq!(Language::from_env(env(&[("LC_ALL", "en_US.UTF-8"), ("LANG", "ko_KR.UTF-8")])), Language::En);
+        assert_eq!(Language::from_env(env(&[("LC_ALL", "C"), ("LANG", "ko_KR.UTF-8")])), Language::Ko);
+        assert_eq!(Language::from_env(env(&[("LANG", "fr_FR.UTF-8")])), Language::En);
+        assert_eq!(Language::from_env(env(&[])), Language::En);
     }
 
     #[test]
