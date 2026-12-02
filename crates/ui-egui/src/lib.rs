@@ -13,6 +13,7 @@ pub mod dialogs;
 pub mod editor;
 pub mod formula_bar;
 pub mod grid;
+pub mod i18n;
 pub mod icons;
 pub mod panes;
 pub mod pivot_pane;
@@ -41,6 +42,9 @@ pub struct UiState {
     pub formula_bar_expanded: bool,
     pub status_bar: bool,
     pub recent: Vec<String>,
+    /// Interface language code (`en`, `ko`); empty = not chosen (English here; the desktop app
+    /// fills it from the system locale on first run).
+    pub language: String,
 }
 
 impl Default for UiState {
@@ -53,6 +57,7 @@ impl Default for UiState {
             formula_bar_expanded: false,
             status_bar: true,
             recent: vec![],
+            language: String::new(),
         }
     }
 }
@@ -185,6 +190,17 @@ impl SheetApp {
             "view.darkMode" => {
                 self.ui.dark = p.get("on").and_then(Json::as_bool).unwrap_or(!self.ui.dark);
                 Ok(json!({"on": self.ui.dark}))
+            }
+            "view.language" => {
+                let code = p.get("code").and_then(Json::as_str).unwrap_or("");
+                match i18n::Language::parse(code) {
+                    Some(l) => {
+                        self.ui.language = l.code().to_string();
+                        i18n::set_current(l);
+                        Ok(json!({"language": l.code()}))
+                    }
+                    None => Err(format!("view.language: unknown language {code:?} (\"en\" or \"ko\")")),
+                }
             }
             "view.zoom100" => return Some(self.session.run("view.zoom", json!({"percent": 100})).inspect(|_| self.after_engine())),
             "ui.dialog" => {
@@ -365,6 +381,7 @@ impl SheetApp {
         if ctx.global_style().visuals.dark_mode != self.ui.dark {
             theme::apply(ctx, self.ui.dark);
         }
+        i18n::set_current(i18n::Language::parse(&self.ui.language).unwrap_or_default());
         control::poll(self, ctx);
         // Files read asynchronously (web file picker, dropped files).
         let arrived: Vec<(String, Vec<u8>)> = self

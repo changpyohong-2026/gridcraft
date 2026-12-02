@@ -62,6 +62,14 @@ fn config_dir() -> Option<std::path::PathBuf> {
 }
 
 fn load_prefs(app: &mut SheetApp) {
+    load_saved_prefs(app);
+    // First run (or no language saved): the interface follows the system locale.
+    if gridcraft_ui_egui::i18n::Language::parse(&app.ui.language).is_none() {
+        app.ui.language = gridcraft_ui_egui::i18n::Language::system().code().to_string();
+    }
+}
+
+fn load_saved_prefs(app: &mut SheetApp) {
     if std::env::var_os("GRIDCRAFT_NO_PREFS").is_some() {
         return;
     }

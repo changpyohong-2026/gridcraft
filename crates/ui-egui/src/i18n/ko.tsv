@@ -1,0 +1,1296 @@
+# Korean (ko) interface catalog for GridCraft (local).
+# Columns, separated by a TAB: English source text <TAB> Korean. Escapes: \n line break.
+# Built by craft-korean/gridcraft/scripts/build_catalog.py from: storytold/gridcraft@79c31a6a
+# crates/ui-egui/src/i18n/ko.rs (same English key), craft-korean common_ko.tsv, and hand-written
+# entries (manual_ko.tsv). Provenance per key: craft-korean/gridcraft/i18n/catalog_provenance.tsv
+   OK   	   확인
+  OK  	  확인
+ Cancel 	 취소
+$ English (United States)	$ 영어(미국)
+% of Grand Total	총합계 비율
+(Blanks)	(필드 값 없음)
+(No suggestions)	(추천 단어 없음)
+(Select All)	(모두 선택)
+(none)	(없음)
++ Add Level	+ 기준 추가
+100%	100%
+100% Stacked Column	100% 기준 누적 세로 막대형
+2-Color Scale	2색조 눈금
+20% - Accent1	20% - 강조색1
+20% - Accent2	20% - 강조색2
+20% - Accent3	20% - 강조색3
+20% - Accent4	20% - 강조색4
+20% - Accent5	20% - 강조색5
+20% - Accent6	20% - 강조색6
+3 Arrows	화살표 3개
+3 Symbols	기호 3개
+3 Traffic Lights	신호등 3개
+3-Color Scale	3색조 눈금
+4 Ratings	등급 4개
+40% - Accent1	40% - 강조색1
+40% - Accent2	40% - 강조색2
+40% - Accent3	40% - 강조색3
+40% - Accent4	40% - 강조색4
+40% - Accent5	40% - 강조색5
+40% - Accent6	40% - 강조색6
+5 Arrows	화살표 5개
+5 Quarters	사분원 5개
+60% - Accent1	60% - 강조색1
+60% - Accent2	60% - 강조색2
+60% - Accent3	60% - 강조색3
+60% - Accent4	60% - 강조색4
+60% - Accent5	60% - 강조색5
+60% - Accent6	60% - 강조색6
+A % can't be combined with a link in an equation.	수식에서 %를 링크와 함께 사용할 수 없습니다.
+A Date Occurring	발생 날짜
+A calculated field can't use Distinct Count.	계산 필드에는 고유 개수를 사용할 수 없습니다.
+A clean-room, open-source, Rust-native spreadsheet. Part of ArtCraft.	클린룸 방식으로 만든 오픈 소스 Rust 네이티브 스프레드시트입니다. ArtCraft의 일부입니다.
+A to Z	A에서 Z
+About	정보
+About\nGridCraft	GridCraft\n정보
+About GridCraft	GridCraft 정보
+Above Average	평균 초과
+Accent1	강조색1
+Accent2	강조색2
+Accent3	강조색3
+Accent4	강조색4
+Accent5	강조색5
+Accent6	강조색6
+Accessibility	접근성
+Account	계정
+Accounting	회계
+Accounting Number Format	회계 숫자 서식
+Action\nJournal	작업\n기록
+Action Journal	작업 기록
+Actions	액션
+Activate Sheet	시트 활성화
+Active Field	활성 필드
+Add	추가
+Add Chart\nElement	차트\n요소 추가
+Add Chart Element	차트 요소 추가
+Add Field	필드 추가
+Add Level	기준 추가
+Add Watch (active cell)	조사식 추가(활성 셀)
+Add footer	바닥글 추가
+Add header	머리글 추가
+Add or Remove Selection	선택 영역 추가 또는 제거
+Add subtotal to (columns, e.g. C,D)	부분합 계산 항목(열, 예: C,D)
+Add to Dictionary	사전에 추가
+Add-ins	추가 기능
+Advanced	고급
+Agent\nControl	에이전트\n제어
+Agent Control	에이전트 제어
+Align	맞춤
+Align Left	왼쪽 정렬
+Align Right	오른쪽 정렬
+Align with Page Margins	페이지 여백에 맞추기
+Alignment	정렬
+All	모두
+All Borders	모든 테두리
+All Scripts	모든 스크립트
+All except borders	테두리만 제외
+All sheets	모든 시트
+Allow	제한 대상
+Allow Edit\nRanges	범위 편집\n허용
+Allow Edit Ranges	범위 편집 허용
+Allow all users of this sheet to	이 시트의 모든 사용자에게 허용할 내용
+An equation can be at most 4096 bytes long.	수식은 최대 4096바이트까지 입력할 수 있습니다.
+Analysis	분석
+Analyze Data	데이터 분석
+Angle Clockwise	시계 방향 각도
+Angle Counterclockwise	시계 반대 방향 각도
+Animations	애니메이션
+Any value	모든 값
+Apply	적용
+Area	영역
+Arrange	정렬 순서
+Arrange All	모두 정렬
+Arrow	화살표
+Assign Action…	동작 지정…
+At each change in (column letter)	그룹화할 항목(열 문자)
+Author	만든 이
+Auto	자동
+Auto Fill Options	자동 채우기 옵션
+AutoFit Column Width	열 너비 자동 맞춤
+AutoFit Row Height	행 높이 자동 맞춤
+AutoSave	자동 저장
+AutoSave: save after every change (workbooks saved to a file)	자동 저장: 변경할 때마다 저장 (파일로 저장된 통합 문서)
+AutoSum	자동 합계
+Automate	자동화
+Automatic	자동
+Automatic Except for Data Tables	데이터 표를 제외한 자동
+Average	평균
+Back	뒤로
+Background	배경
+Background Color	배경 색상
+Bad	나쁨
+Banded Columns	줄무늬 열
+Banded Rows	줄무늬 행
+Bar	세로줄
+Before sheet (position, 0 = first)	다음 시트의 앞으로(위치, 0 = 처음)
+Below Average	평균 미만
+Between	다음 값의 사이에 있음
+Blank workbook	새 통합 문서
+Blanks	빈 셀
+Blue	파랑
+Blue - White - Red	파랑 - 흰색 - 빨강
+Bold	굵게
+Border	테두리
+Borders	테두리
+Bottom	아래쪽
+Bottom\nAlign	아래쪽\n맞춤
+Bottom 10 Items	하위 10개 항목
+Bottom 10%	하위 10%
+Bottom Align	아래쪽 맞춤
+Bottom Border	아래쪽 테두리
+Bottom Double Border	아래쪽 이중 테두리
+Bottom Margin	아래쪽 여백
+Bottom margin (in)	아래쪽 여백(인치)
+Box & Whisker	상자 수염
+Breaks	나누기
+Bring Forward	앞으로 가져오기
+Browse	찾아보기
+Browse…	찾아보기…
+Bubble	거품형
+Button	단추
+By changing cell	값을 바꿀 셀
+CSV (Comma delimited)	CSV(쉼표로 분리)
+CSV UTF-8 (Comma delimited) (*.csv)	CSV UTF-8(쉼표로 분리) (*.csv)
+Calculate	계산
+Calculate Now	지금 계산
+Calculate Sheet	시트 계산
+Calculation	계산
+Calculation\nOptions	계산\n옵션
+Calculation Options	계산 옵션
+Calculation settings are saved with the workbook.	계산 설정은 통합 문서와 함께 저장됩니다.
+Calculations	계산
+Can't Undo	실행 취소할 수 없음
+Cancel	취소
+Cancel Copy	복사 취소
+Cannot use both \tag and \\nonumber in the same row	같은 행에서 \tag 와 \\nonumber 를 함께 사용할 수 없습니다
+Category	범주
+Category:	범주:
+Cell	셀
+Cell\nStyles	셀\n스타일
+Cell Color	셀 색
+Cell Controls	셀 컨트롤
+Cell Editor	셀 편집기
+Cell Styles	셀 스타일
+Cell Values	셀 값
+Cells	셀
+Center	가운데
+Center Across Selection	선택 영역의 가운데로
+Change	변경
+Change\nChart Type	차트 종류\n변경
+Change All	모두 변경
+Change Chart Type	차트 종류 변경
+Change Colors	색 변경
+Change Data Source	데이터 원본 변경
+Change File Type	파일 형식 변경
+Changes	변경 내용
+Chart\nTitle	차트\n제목
+Chart Design	차트 디자인
+Chart Layouts	차트 레이아웃
+Chart Styles	차트 스타일
+Chart Title	차트 제목
+Chart Type	차트 종류
+Charts	차트
+Check\nAccessibility	접근성\n검사
+Check Accessibility	접근성 검사
+Check Cell	셀 확인
+Check Value Against Validation	유효성 검사 규칙으로 값 확인
+Checkbox	확인란
+Choose fields to add to report	보고서에 추가할 필드 선택
+Circle Invalid Data	잘못된 데이터 표시
+Circular References	순환 참조
+Clear	지우기
+Clear All	모두 지우기
+Clear Comments	메모 지우기
+Clear Comments and Notes	댓글 및 메모 지우기
+Clear Contents	내용 지우기
+Clear Filter	필터 해제
+Clear Formats	서식 지우기
+Clear Hyperlinks	하이퍼링크 지우기
+Clear Print Area	인쇄 영역 지우기
+Clear Rules	규칙 지우기
+Clear Rules from Entire Sheet	시트 전체에서 규칙 지우기
+Clear Rules from Selected Cells	선택한 셀에서 규칙 지우기
+Clear Validation	유효성 검사 지우기
+Click to add data	클릭하여 데이터 추가
+Clipboard	클립보드
+Close	닫기
+Close the Sort dialog before switching or changing worksheets.	시트를 전환하거나 변경하기 전에 정렬 대화 상자를 닫으세요.
+Clustered Bar	묶은 가로 막대형
+Clustered Column	묶은 세로 막대형
+Collapse Field	필드 축소
+Collapse dialog	대화 상자 축소
+Color	색
+Color Scales	색조
+Color:	색:
+Colors	색상
+Colors & Layout	색 및 레이아웃
+Column	세로 막대형
+Column Width	열 너비
+Column Width…	열 너비…
+Column or Bar	세로 또는 가로 막대형
+Column width (characters)	열 너비(문자 수)
+Column widths	열 너비
+Columns	열
+Columns (blank = all, e.g. A,C)	열(비우면 전체, 예: A,C)
+Combo	콤보
+Comma	쉼표
+Comma Style	쉼표 스타일
+Comma [0]	쉼표 [0]
+Command\nPalette	명령\n팔레트
+Comment	댓글
+Comments	댓글
+Comments and notes	메모 및 노트
+Comments pane	메모 창
+Compact	압축 형식
+Company	회사
+Compatibility	호환성
+Conditional\nFormatting	조건부\n서식
+Conditional Formatting	조건부 서식
+Conditional Formatting Rules Manager	조건부 서식 규칙 관리자
+Conditional formats	조건부 서식
+Consolidate	통합
+Constants	상수
+Contributors	기여자
+Convert	변환
+Convert\nto Range	범위로\n변환
+Convert Text to Columns	텍스트 나누기
+Convert the last ink stroke to a shape	마지막 잉크 획을 도형으로 변환
+Convert to Comments	댓글로 변환
+Convert to Range	범위로 변환
+Copy	복사
+Copy Cells	셀 복사
+Copy Level	기준 복사
+Count	개수
+Create PDF	PDF 만들기
+Create Sparklines	스파크라인 만들기
+Create a copy	복사본 만들기
+Create from Selection	선택 영역에서 만들기
+Cube	큐브
+Currency	통화
+Currency [0]	통화 [0]
+Current\nDate	현재\n날짜
+Current\nTime	현재\n시간
+Current Date	현재 날짜
+Current Selection	현재 선택 영역
+Current Time	현재 시간
+Current region	현재 셀이 있는 영역
+Custom	사용자 지정
+Custom (%)	사용자 지정(%)
+Custom Margins…	사용자 지정 여백…
+Custom Sort	사용자 지정 정렬
+Custom Sort…	사용자 지정 정렬…
+Custom Views	사용자 지정 보기
+Cut	잘라내기
+Dark	어둡게
+Dark Mode	다크 모드
+Data	데이터
+Data\nAnalysis	데이터 분석
+Data\nValidation	데이터\n유효성 검사
+Data Analysis	데이터 분석
+Data Bars	데이터 막대
+Data Labels	데이터 레이블
+Data Labels: None	데이터 레이블: 없음
+Data Labels: Show	데이터 레이블: 표시
+Data Range	데이터 범위
+Data Table	데이터 표
+Data Table…	데이터 표…
+Data Tools	데이터 도구
+Data Types	데이터 형식
+Data Validation	데이터 유효성 검사
+Data Validation…	데이터 유효성 검사…
+Data and Model	데이터 및 모델
+Data validation	데이터 유효성
+Database	데이터베이스
+Date	날짜
+Date &\nTime	날짜 및\n시간
+Date & Time	날짜 및 시간
+Date unit	날짜 단위
+DateTime	날짜/시간
+Day	일
+Decimal	소수점
+Decorative Text	장식 텍스트
+Decrease Decimal	소수 자릿수 줄이기
+Decrease Font Size	글꼴 크기 줄이기
+Decrease Indent	들여쓰기 줄이기
+Default Width	기본 너비
+Default Width…	기본 너비…
+Define Name	이름 정의
+Defined Names	정의된 이름
+Delete	삭제
+Delete\nChart	차트\n삭제
+Delete Cells	셀 삭제
+Delete Cells…	셀 삭제…
+Delete Chart	차트 삭제
+Delete Comment	메모 삭제
+Delete Level	기준 삭제
+Delete Name	이름 삭제
+Delete Object	개체 삭제
+Delete Scenario	시나리오 삭제
+Delete Script	스크립트 삭제
+Delete Sheet	시트 삭제
+Delete Sheet Columns	시트 열 삭제
+Delete Sheet Rows	시트 행 삭제
+Delete chart	차트 삭제
+Delete rows	행 삭제
+Delete…	삭제…
+Description	설명
+Destination	대상 위치
+Destination:	대상:
+Diagonal ↗	대각선 ↗
+Diagonal ↘	대각선 ↘
+Diagram	다이어그램
+Different First Page	첫 페이지를 다르게 지정
+Different Odd & Even Pages	짝수와 홀수 페이지를 다르게 지정
+Display	표시
+Display options for this workbook	이 통합 문서의 표시 옵션
+Display theme	표시 테마
+Distinct Count	고유 개수
+Distributed	균등 분할
+Divide	나누기
+Don't Save	저장 안 함
+Double	이중 실선
+Double Accounting	이중 실선(회계용)
+Double Underline	이중 밑줄
+Double subscript	아래 첨자가 중복되었습니다
+Double superscript	위 첨자가 중복되었습니다
+Doughnut	도넛형
+Doughnut hole size	도넛 구멍 크기
+Down	아래쪽
+Download	다운로드
+Drag to freeze columns	끌어서 열 고정
+Drag to freeze rows	끌어서 행 고정
+Draw	그리기
+Draw Border	테두리 그리기
+Draw a button that runs a macro or a command	매크로나 명령을 실행하는 단추 그리기
+Draw a slider that sets a whole number in a linked cell	연결된 셀에 정수를 설정하는 슬라이더 그리기
+Draw a spin button that steps a whole number in a linked cell	연결된 셀의 정수를 증감하는 스핀 단추 그리기
+Draw with ink	잉크로 그리기
+Duplicate	복제
+Duplicate Values	중복 값
+Edit	편집
+Edit Cell	셀 편집
+Edit Formatting Rule	서식 규칙 편집
+Edit Hyperlink	하이퍼링크 편집
+Edit Hyperlink…	하이퍼링크 편집…
+Edit Text	텍스트 편집
+Edit chart title	차트 제목 편집
+Edit the Rule Description	규칙 설명 편집
+Editing	편집
+Effects	효과
+Elements	요소
+Enable AutoComplete for cell values	셀 값에 자동 완성 사용
+Enable iterative calculation	반복 계산 사용
+Encode Workbook	통합 문서 인코딩
+Engineering	공학
+Enter	입력
+Enter Cell	셀 입력
+Entire column	열 전체
+Entire row	행 전체
+Equal To	같음
+Equation	수식
+Equations can nest at most 32 levels deep.	수식은 최대 32단계까지 중첩할 수 있습니다.
+Erase ink strokes	잉크 획 지우기
+Eraser	지우개
+Error Checking	오류 검사
+Error message	오류 메시지
+Error style	오류 스타일
+Errors	오류
+Evaluate	계산
+Evaluate Formula	수식 계산
+Every command run in this session (replayable)	이 세션에서 실행한 모든 명령 (다시 실행 가능)
+Excel Workbook (*.xlsx)	Excel 통합 문서 (*.xlsx)
+Executive	이그제큐티브
+Expand dialog	대화 상자 확장
+Expand formula bar	수식 입력줄 확장
+Expected URL	URL이 필요합니다
+Expected \end after environment body	환경 본문 뒤에 \end 가 필요합니다
+Expected \right after \left	\left 뒤에 \right 가 필요합니다
+Expected ]	] 이(가) 필요합니다
+Expected color token	색이 필요합니다
+Expected column alignment character	열 맞춤 문자가 필요합니다
+Expected l or c or r	l, c 또는 r 이 필요합니다
+Expected raw style for \htmlStyle	\htmlStyle 에는 원시 스타일이 필요합니다
+Expected size for \raisebox	\raisebox 에는 크기가 필요합니다
+Expected size for \rule height	\rule 높이에는 크기가 필요합니다
+Expected size for \rule width	\rule 너비에는 크기가 필요합니다
+Explanatory Text	설명 텍스트
+Export	내보내기
+Export as CSV	CSV로 내보내기
+Export as CSV…	CSV로 내보내기…
+Export as Web Page (.html)…	웹 페이지(.html)로 내보내기…
+Export to PDF	PDF로 내보내기
+Extend Selection	선택 영역 확장
+Extra }	불필요한 } 이(가) 있습니다
+Field List	필드 목록
+Fields	필드
+Fields, Items & Sets	필드, 항목 및 집합
+File	파일
+File\nName	파일\n이름
+File\nPath	파일\n경로
+File Name	파일 이름
+File Path	파일 경로
+Fill	채우기
+Fill Color	채우기 색
+Fill Days	일 단위 채우기
+Fill Down	아래쪽 채우기
+Fill Formatting Only	서식만 채우기
+Fill Left	왼쪽 채우기
+Fill Months	월 단위 채우기
+Fill Right	오른쪽 채우기
+Fill Series	연속 데이터 채우기
+Fill Up	위쪽 채우기
+Fill Weekdays	평일 단위 채우기
+Fill Without Formatting	서식 없이 채우기
+Fill Years	연 단위 채우기
+Filter	필터
+Filter Items	항목 필터링
+Filter by Selected Cell's Value	선택한 셀 값으로 필터링
+Filters	필터
+Financial	재무
+Find	찾기
+Find &\nSelect	찾기 및\n선택
+Find & Select	찾기 및 선택
+Find All	모두 찾기
+Find Next	다음 찾기
+Find and Replace	찾기 및 바꾸기
+Find what	찾을 내용
+Find…	찾기…
+First Column	첫째 열
+First slice angle	첫째 조각의 각도
+Fit Sheet on One Page	한 페이지에 시트 맞추기
+Fit selection	선택 영역에 맞춤
+Flash\nFill	빠른\n채우기
+Flash Fill	빠른 채우기
+Font	글꼴
+Font Color	글꼴 색
+Font Size	글꼴 크기
+Fonts	글꼴
+Footer	바닥글
+Footer (in)	바닥글(인치)
+Footer Margin	바닥글 여백
+Forecast	예측
+Forecast\nSheet	예측 시트
+Forecast Sheet	예측 시트
+Format	서식
+Format\nPane	서식\n창
+Format\nas Table	표 서식\n지정
+Format Cell Alignment…	셀 맞춤 서식…
+Format Cells	셀 서식
+Format Cells…	셀 서식…
+Format Chart Area	차트 영역 서식
+Format Chart pane	차트 서식 창
+Format Control…	컨트롤 서식…
+Format Painter	서식 복사
+Format Painter (double-click to keep it on)	서식 복사 (두 번 클릭하여 유지)
+Format Selection	선택 영역 서식
+Format Style:	서식 스타일:
+Format all cells based on their values	해당 값에 따라 모든 셀의 서식 지정
+Format as Table	표 서식
+Format cells	셀 서식
+Format cells that are (value)	다음 값에 해당하는 셀의 서식 지정(값)
+Format cells that contain a date occurring	다음 날짜를 포함하는 셀의 서식 지정
+Format cells that contain the text	다음 텍스트를 포함하는 셀의 서식 지정
+Format columns	열 서식
+Format only cells that contain	다음을 포함하는 셀만 서식 지정
+Format only top or bottom ranked values	순위가 위 또는 아래인 값만 서식 지정
+Format only unique or duplicate values	고유하거나 중복되는 값만 서식 지정
+Format only values that are above or below average	평균보다 높거나 낮은 값만 서식 지정
+Format rows	행 서식
+Format values where this formula is true:	다음 수식을 만족하는 값에 서식 지정:
+Formats	서식
+Formula	수식
+Formula Auditing	수식 분석
+Formula Bar	수식 입력줄
+Formula Builder	수식 작성기
+Formulas	수식
+Formulas and number formats	수식 및 숫자 서식
+Fraction	분수
+Freeze\nPanes	틀\n고정
+Freeze First Column	첫 열 고정
+Freeze Panes	틀 고정
+Freeze Top Row	첫 행 고정
+From Table/Range	테이블/범위에서
+From Text/CSV	텍스트/CSV에서
+From Web	웹에서
+Function Library	함수 라이브러리
+Funnel	깔때기형
+General	일반
+Geography	지리
+Get & Transform Data	데이터 가져오기 및 변환
+Get Cell	셀 가져오기
+Get Data	데이터 가져오기
+Get Data\n(Text/CSV)	데이터 가져오기\n(텍스트/CSV)
+Go To	이동
+Go To Special	이동 옵션
+Go To Special…	선택하여 이동…
+Go To…	이동…
+Go to\nFooter	바닥글로\n이동
+Go to\nHeader	머리글로\n이동
+Go to Footer	바닥글로 이동
+Go to Header	머리글로 이동
+Goal Seek	목표값 찾기
+Goal Seek…	목표값 찾기…
+Good	좋음
+Good, Bad and Neutral	좋음, 나쁨 및 보통
+Gradebook	성적표
+Grand Totals	총합계
+Greater Than	보다 큼
+Green	초록
+Green - White - Red	녹색 - 흰색 - 빨강
+Green - Yellow - Red	녹색 - 노랑 - 빨강
+Green Fill with Dark Green Text	연한 초록 채우기 및 진한 초록 텍스트
+GridCraft is fully drivable by agents. Every menu item, button and gesture is a command:	GridCraft는 에이전트로 완전히 제어할 수 있습니다. 모든 메뉴 항목, 단추, 동작이 명령입니다:
+Gridlines	눈금선
+Gridlines: None	눈금선: 없음
+Gridlines: Show	눈금선: 표시
+Group	그룹
+Group Field	그룹 필드
+Group by Months	월 단위 그룹화
+Group by Quarters	분기 단위 그룹화
+Group by Years	연 단위 그룹화
+Growth	급수
+Growth Trend	지수 추세
+Header	머리글
+Header &\nFooter	머리글 및\n바닥글
+Header & Footer	머리글 및 바닥글
+Header (&L left, &C center, &R right; &P page, &N pages, &D date, &A sheet)	머리글 (&L 왼쪽, &C 가운데, &R 오른쪽; &P 페이지, &N 페이지 수, &D 날짜, &A 시트)
+Header (in)	머리글(인치)
+Header Margin	머리글 여백
+Header Row	머리글 행
+Heading 1	제목 1
+Heading 2	제목 2
+Heading 3	제목 3
+Heading 4	제목 4
+Headings	머리글
+Height 	높이
+Hidden	숨김
+Hide	숨기기
+Hide Columns	열 숨기기
+Hide Detail	세부 정보 숨기기
+Hide Rows	행 숨기기
+Hide Sheet	시트 숨기기
+Hierarchy & more	계층 구조 등
+Highest value	최고값
+Highlight Cells Rules	셀 강조 규칙
+Highlight the active cell's row	활성 셀의 행 강조 표시
+Highlighter	형광펜
+Histogram	히스토그램
+Home	홈
+Horizontal	가로
+Horizontal axis title	가로 축 제목
+Household Budget	가계부
+How agents drive GridCraft (MCP / control channel)	에이전트가 GridCraft를 제어하는 방법 (MCP / 제어 채널)
+Icon Sets	아이콘 집합
+Icons	아이콘
+Ignore All	모두 건너뛰기
+Ignore Once	한 번 건너뛰기
+Ignore blank	공백 무시
+Illustrations	일러스트레이션
+Import a text or CSV file	텍스트 또는 CSV 파일 가져오기
+In the last 7 days	지난 7일
+In-cell dropdown	드롭다운 표시
+Increase Decimal	소수 자릿수 늘리기
+Increase Font Size	글꼴 크기 늘리기
+Increase Indent	들여쓰기 늘리기
+Indent	들여쓰기
+Info	정보
+Information	정보
+Ink Stroke	잉크 획
+Ink to\nShape	잉크를\n도형으로
+Ink to Shape	잉크를 도형으로
+Input	입력
+Input message	설명 메시지
+Insert	삽입
+Insert\nFunction	함수\n삽입
+Insert Cells	셀 삽입
+Insert Cells…	셀 삽입…
+Insert Copied Cells	복사한 셀 삽입
+Insert Copied Cells…	복사한 셀 삽입…
+Insert Cut Cells	잘라낸 셀 삽입
+Insert Function	함수 삽입
+Insert Hyperlink	하이퍼링크 삽입
+Insert Link	링크 삽입
+Insert New Equation...	새 수식 삽입
+Insert Page Break	페이지 나누기 삽입
+Insert Paste	삽입 붙여넣기
+Insert Picture	그림 삽입
+Insert Sheet	시트 삽입
+Insert Sheet Columns	시트 열 삽입
+Insert Sheet Rows	시트 행 삽입
+Insert Slicer	슬라이서 삽입
+Insert a picture	그림 삽입
+Insert an icon	아이콘 삽입
+Insert checkboxes in the selected cells	선택한 셀에 확인란 삽입
+Insert rows	행 삽입
+Inside Borders	안쪽 테두리
+Insights	인사이트
+Inspect Workbook	통합 문서 검사
+Interface Language	인터페이스 언어
+Interface language	인터페이스 언어
+Interface size	인터페이스 크기
+Invalid column alignment for array	array 의 열 맞춤이 잘못되었습니다
+Invalid column alignment for subarray	subarray 의 열 맞춤이 잘못되었습니다
+Invalid environment name	환경 이름이 잘못되었습니다
+Italic	기울임꼴
+Join the ArtCraft Discord	ArtCraft Discord 참여
+Just now	방금
+Justify	양쪽 맞춤
+Keywords	키워드
+Landscape	가로
+Language	언어
+Largest to Smallest	가장 큰 값에서 가장 작은 값으로
+Lasso Select	올가미 선택
+Last Column	마지막 열
+Last cell	마지막 데이터 셀
+Last month	지난달
+Last week	지난주
+Layout	레이아웃
+Left	왼쪽
+Left Border	왼쪽 테두리
+Left Margin	왼쪽 여백
+Left margin (in)	왼쪽 여백(인치)
+Legal	리걸
+Legend	범례
+Legend: Bottom	범례: 아래쪽
+Legend: None	범례: 없음
+Legend: Right	범례: 오른쪽
+Legend: Top	범례: 위쪽
+Less Than	보다 작음
+Letter	레터
+Licence	라이선스
+Light	밝게
+Light Blue	연한 파랑
+Light Red Fill	연한 빨강 채우기
+Light Red Fill with Dark Red Text	연한 빨강 채우기 및 진한 빨강 텍스트
+Line	줄
+Line or Area	꺾은선형 또는 영역형
+Line with Markers	표식이 있는 꺾은선형
+Linear	선형
+Linear Trend	선형 추세
+Link	링크
+Link to (web address, e-mail or Sheet!A1)	연결 대상(웹 주소, 전자 메일 또는 Sheet!A1)
+Linked Cell	연결된 셀
+Links	링크
+List	목록
+List Commands	명령 목록
+List Functions	함수 목록
+Location	위치
+Location Range	위치 범위
+Lock Cell	셀 잠금
+Locked	잠김
+Locking cells or hiding formulas has no effect until you protect the worksheet (Review › Protect Sheet).	셀 잠금이나 수식 숨기기는 워크시트를 보호해야 적용됩니다(검토 › 시트 보호).
+Logical	논리
+Long Date	자세한 날짜
+Lookup	찾기/참조 영역
+Lookup &\nReference	찾기/\n참조 영역
+Lookup & Reference	조회 및 참조
+Lowest value	최저값
+Macro definitions are not supported in equations.	수식에서는 매크로 정의가 지원되지 않습니다.
+Macros	매크로
+Macros…	매크로…
+Magnification	배율
+Manage Rules	규칙 관리
+Manual	수동
+Maps	지도
+Margins	여백
+Markers	표식
+Match case	대/소문자 구분
+Match entire cell contents	전체 셀 내용 일치
+Math &\nTrig	수학/\n삼각
+Math & Trig	수학 및 삼각
+MathTrig	수학/삼각
+Max	최대
+Maximize	최대화
+Maximum	최대값
+Maximum Change must be a number of 0 or more.	변화 한도는 0 이상의 숫자여야 합니다.
+Maximum Change:	변화 한도:
+Maximum Iterations must be a whole number from 1 to 32767.	최대 반복 횟수는 1에서 32767 사이의 정수여야 합니다.
+Maximum Iterations:	최대 반복 횟수:
+Medium	보통
+Merge & Center	병합하고 가운데 맞춤
+Merge Across	행 방향 병합
+Merge Cells	셀 병합
+Middle\nAlign	가운데\n맞춤
+Middle Align	가운데 맞춤
+Midpoint	중간점
+Min	최소
+Minimize	최소화
+Minimum	최소값
+Minimum / Source / Formula	최소값 / 원본 / 수식
+Models	모델
+Modified	수정한 날짜
+Month	월
+More\nFunctions	함수\n더 보기
+More Accounting Formats…	회계 형식 더 보기…
+More Borders	다른 테두리
+More Functions	기타 함수
+More Number Formats…	숫자 서식 더 보기…
+More Rules…	기타 규칙…
+More commands	기타 명령
+More entries not shown	표시되지 않은 항목이 더 있습니다
+More workbooks	더 많은 통합 문서
+Most Recently Used	최근에 사용한 함수
+Move Chart	차트 이동
+Move Down	아래로 이동
+Move Field	필드 이동
+Move Object	개체 이동
+Move Selection	선택 영역 이동
+Move Up	위로 이동
+Move or Copy	이동/복사
+Move or Copy Sheet	시트 이동/복사
+Move or Copy…	이동 또는 복사…
+Move to Column Labels	열 레이블로 이동
+Move to Report Filter	보고서 필터로 이동
+Move to Row Labels	행 레이블로 이동
+Move to Values	값으로 이동
+Multiple \\nonumber in a row	한 행에 \\nonumber 가 여러 개 있습니다
+Multiple \tag in a row	한 행에 \tag 가 여러 개 있습니다
+Multiply	곱하기
+My data has headers	머리글 포함
+My list has headers	내 데이터에 머리글 표시
+Name	이름
+Name\nManager	이름\n관리자
+Name Box	이름 상자
+Name Manager	이름 관리자
+Name:	이름:
+Narrow	좁게
+Neutral	보통
+New	새로 만들기
+New\nComment	새 댓글
+New Cell Style	새 셀 스타일
+New Comment	새 메모
+New Formatting Rule	새 서식 규칙
+New Macro	새 매크로
+New Name	새 이름
+New Note	새 메모
+New Rule	새 규칙
+New Script	새 스크립트
+New Window	새 창
+New Workbook	새 통합 문서
+New sheet (⇧F11)	새 시트 (⇧F11)
+New…	새로 만들기…
+Next	다음
+Next Cell in Selection	선택 영역의 다음 셀
+Next Comment	다음 댓글
+Next Sheet	다음 시트
+Next month	다음 달
+Next page	다음 페이지
+Next sheet	다음 시트
+Next week	다음 주
+No Border	테두리 없음
+No Calculation	계산 없음
+No Color	색 없음
+No Fill	채우기 없음
+No comments on this sheet yet. Select a cell and choose New Comment.	이 시트에 아직 메모가 없습니다. 셀을 선택하고 새 메모를 선택하세요.
+No names defined	정의된 이름 없음
+No recent workbooks yet.	최근 통합 문서가 아직 없습니다.
+No workbook is open.	열려 있는 통합 문서가 없습니다.
+None	없음
+Normal	보통
+Not available	사용할 수 없음
+Not saved yet	아직 저장되지 않음
+Note	메모
+Notes	메모
+Nothing to print.	인쇄할 내용이 없습니다.
+Number	숫자
+Number\nof Pages	페이지 수
+Number Format	표시 형식
+Number of Pages	페이지 수
+Numbers	숫자
+Numerical Count	숫자 셀 수
+OK	확인
+Object	개체
+Open	열기
+Open Hyperlink	하이퍼링크 열기
+Open…	열기…
+Operation	연산
+Options	옵션
+Orange	주황
+Order	정렬
+Orientation	방향
+Orientation (degrees)	방향(도)
+Other	기타
+Outline	윤곽선
+Output	출력
+Outside Borders	바깥쪽 테두리
+Oval	타원
+PDF (*.pdf)	PDF 파일 (*.pdf)
+Page\nLayout	페이지\n레이아웃
+Page\nNumber	페이지\n번호
+Page Break\nPreview	페이지 나누기\n미리 보기
+Page Break Preview	페이지 나누기 미리 보기
+Page Breaks	페이지 나누기
+Page Layout	페이지 레이아웃
+Page Number	페이지 번호
+Page Setup	페이지 설정
+Page Setup…	페이지 설정…
+Paper Size	용지 크기
+Password	암호
+Password (optional)	암호(선택 사항)
+Paste	붙여넣기
+Paste Formatting	서식 붙여넣기
+Paste Formulas	수식 붙여넣기
+Paste Link	연결하여 붙여넣기
+Paste Special	선택하여 붙여넣기
+Paste Special…	선택하여 붙여넣기…
+Paste Values	값 붙여넣기
+Pen	펜
+Pen\nBlack	펜\n검정
+Pen\nBlue	펜\n파랑
+Pen\nRed	펜\n빨강
+Percent	백분율
+Percent Style	백분율 스타일
+Percentage	백분율
+Percentile	백분위수
+Pick From Drop-down List	드롭다운 목록에서 선택
+Pick From List	목록에서 선택
+Picture file path (PNG or JPEG)	그림 파일 경로(PNG 또는 JPEG)
+Picture in cell	셀 안의 그림
+Pictures	그림
+Pie	원형
+Pie or Doughnut	원형 또는 도넛형
+PivotChart	피벗 차트
+PivotTable	피벗 테이블
+PivotTable Analyze	피벗 테이블 분석
+PivotTable Design	피벗 테이블 디자인
+PivotTable Fields	피벗 테이블 필드
+PivotTable Styles	피벗 테이블 스타일
+PivotTables	피벗 테이블
+Platform	플랫폼
+Point	가리키기
+Portrait	세로
+Previous	이전
+Previous Comment	이전 댓글
+Previous Sheet	이전 시트
+Previous page	이전 페이지
+Previous sheet	이전 시트
+Print	인쇄
+Print\nArea	인쇄\n영역
+Print\nTitles	인쇄\n제목
+Print Active Sheets	활성 시트 인쇄
+Print Area	인쇄 영역
+Print Entire Workbook	전체 통합 문서 인쇄
+Print Gridlines	눈금선 인쇄
+Print Headings	머리글 인쇄
+Print Selection	선택 영역 인쇄
+Print Titles	인쇄 제목
+Print What	인쇄할 내용
+Print…	인쇄…
+Product	곱
+Product Information	제품 정보
+Proofing	언어 교정
+Properties	속성
+Protect	보호
+Protect\nSheet	시트\n보호
+Protect\nWorkbook	통합 문서\n보호
+Protect Sheet	시트 보호
+Protect Sheet…	시트 보호…
+Protect Workbook	통합 문서 보호
+Protect Workbook structure	통합 문서 구조 보호
+Protection	보호
+Purple	보라
+Python Mode	Python 모드
+Quarterly Sales Dashboard	분기별 판매 대시보드
+Queries & Connections	쿼리 및 연결
+Quick Layout	빠른 레이아웃
+Radar	방사형
+Rank	순위
+Read Range	범위 읽기
+Ready	준비
+Reapply	다시 적용
+Recent	최근 항목
+Recently Used	최근 사용 항목
+Recommended\nCharts	추천\n차트
+Recommended Charts	추천 차트
+Recommended PivotTables	추천 피벗 테이블
+Record Actions	작업 기록
+Record Macro	매크로 기록
+Recording	기록 중
+Recording stopped	기록이 중지되었습니다
+Rectangle	직사각형
+Recursion limit exceeded	재귀 한도를 초과했습니다
+Red	빨강
+Red - Yellow - Green	빨강 - 노랑 - 녹색
+Red Border	빨강 테두리
+Red Text	빨강 텍스트
+Redo	다시 실행
+Reference	참조
+Refers To	참조 대상
+Refers to	참조 대상
+Refresh	새로 고침
+Refresh All	모두 새로 고침
+Relationships	관계
+Remove\nDuplicates	중복\n항목 제거
+Remove Arrows	화살표 제거
+Remove Duplicates	중복된 항목 제거
+Remove Field	필드 제거
+Remove Hyperlink	하이퍼링크 제거
+Remove Page Break	페이지 나누기 제거
+Rename	이름 바꾸기
+Rename Sheet	시트 이름 바꾸기
+Reopen	다시 열기
+Replace	바꾸기
+Replace All	모두 바꾸기
+Replace with	바꿀 내용
+Replace…	바꾸기…
+Reply	답글
+Report Layout	보고서 레이아웃
+Reset All Page Breaks	모든 페이지 나누기 다시 설정
+Resize Table	표 크기 조정
+Resize formula bar	수식 입력줄 크기 조정
+Resolve	해결
+Resolve Thread	스레드 해결
+Resolved	해결됨
+Restore Down	이전 크기로 복원
+Return to the original worksheet to sort, or cancel.	정렬하려면 원래 시트로 돌아가거나 취소하세요.
+Review	검토
+Right	오른쪽
+Right Border	오른쪽 테두리
+Right Margin	오른쪽 여백
+Right margin (in)	오른쪽 여백(인치)
+Rotate	회전
+Rotate Text Down	텍스트 아래쪽으로 회전
+Rotate Text Up	텍스트 위쪽으로 회전
+Rounded Rectangle	둥근 사각형
+Row Height	행 높이
+Row Height…	행 높이…
+Row height (pixels)	행 높이(픽셀)
+Rows	행
+Ruler	눈금자
+Run\nMacro	매크로 실행
+Run Script	스크립트 실행
+Running Total	누계
+Sample	보기
+Save	저장
+Save .xlsx workbooks automatically after every change	변경할 때마다 .xlsx 통합 문서를 자동으로 저장
+Save As	다른 이름으로 저장
+Save As…	다른 이름으로 저장…
+Save Changes?	변경 내용을 저장하시겠습니까?
+Save a Copy	사본 저장
+Save a Copy as Excel Workbook (.xlsx)…	Excel 통합 문서(.xlsx)로 사본 저장…
+Save as Web Page	웹 페이지로 저장
+Save as type	파일 형식
+Save the active sheet as comma-separated text.	활성 시트를 쉼표로 구분된 텍스트로 저장합니다.
+Save the sheet as a PDF document that keeps its page layout.	페이지 레이아웃을 유지한 채 시트를 PDF 문서로 저장합니다.
+Save the workbook as a web page.	통합 문서를 웹 페이지로 저장합니다.
+Save the workbook under another name or in another folder.	통합 문서를 다른 이름 또는 다른 폴더에 저장합니다.
+Scale to Fit	크기 조정
+Scale with Document	문서에 맞게 배율 조정
+Scatter	분산형
+Scatter or Bubble	분산형 또는 거품형
+Scatter with Lines	직선이 있는 분산형
+Scenario Manager	시나리오 관리자
+Scenario Manager…	시나리오 관리자…
+Scientific	과학
+Scope	범위
+Scope (Workbook or sheet name)	범위(통합 문서 또는 시트 이름)
+ScreenTip	화면 설명
+Screenshot	스크린샷
+Scripting Tools	스크립팅 도구
+Search	검색
+Search Commands	명령 검색
+Search and run any command	명령을 검색하고 실행
+Search commands	명령 검색
+Select	선택
+Select\nData	데이터\n선택
+Select\nObjects	개체\n선택
+Select All	모두 선택
+Select All Sheets	모든 시트 선택
+Select Current Region	현재 영역 선택
+Select Data	데이터 선택
+Select Entire Column	열 전체 선택
+Select Entire Row	행 전체 선택
+Select a Rule Type	규칙 유형 선택
+Select a chart to format it.	서식을 지정할 차트를 선택하세요.
+Select and move ink and shapes	잉크 및 도형 선택 및 이동
+Select destination and press Enter or choose Paste	대상을 선택하고 Enter 키를 누르거나 [붙여넣기]를 선택하세요
+Selection	선택 영역
+Selection Pane	선택 창
+Selection Statistics	선택 영역 통계
+Semicolon	세미콜론
+Send	보내기
+Send Backward	뒤로 보내기
+Series	연속 데이터
+Series in	방향
+Series…	연속 데이터…
+Set Print Area	인쇄 영역 설정
+Set cell	수식 셀
+Shape Fill	도형 채우기
+Shape Outline	도형 윤곽선
+Shape Styles	도형 스타일
+Shapes	도형
+Share	공유
+Share: export or save a copy	공유: 내보내기 또는 사본 저장
+Sheet	시트
+Sheet\nName	시트\n이름
+Sheet\nRight-to-Left	시트\n오른쪽에서 왼쪽으로
+Sheet Name	시트 이름
+Sheet Options	시트 옵션
+Sheet Right-to-Left	시트 오른쪽에서 왼쪽으로
+Sheets	시트
+Shift cells down	셀을 아래로 밀기
+Shift cells left	셀을 왼쪽으로 밀기
+Shift cells right	셀을 오른쪽으로 밀기
+Shift cells up	셀을 위로 밀기
+Short Date	간단한 날짜
+Show	표시
+Show\nComments	댓글\n표시
+Show All Notes	모든 메모 표시
+Show Changes	변경 내용 표시
+Show Comments	메모 표시
+Show Detail	세부 정보 표시
+Show Formulas	수식 표시
+Show Scenario	시나리오 표시
+Show Zeros	0 값 표시
+Show formula bar	수식 입력줄 표시
+Show horizontal scroll bar	가로 스크롤 막대 표시
+Show sheet tabs	시트 탭 표시
+Show vertical scroll bar	세로 스크롤 막대 표시
+Show/Hide Note	메모 표시/숨기기
+Shrink to Fit	셀에 맞춤
+Shrink to fit	셀에 맞춤
+Signature Line	서명란
+Single	실선
+Single Accounting	실선(회계용)
+Size	용지 크기
+Skip blanks	내용 있는 셀만 붙여넣기
+Slicer	슬라이서
+Slider	슬라이더
+Smallest to Largest	가장 작은 값에서 가장 큰 값으로
+Smart Lookup	스마트 조회
+SmartArt	SmartArt
+Solver	해 찾기
+Sort	정렬
+Sort &\nFilter	정렬 및\n필터
+Sort & Filter	정렬 및 필터
+Sort A to Z	오름차순 정렬
+Sort Ascending	오름차순 정렬
+Sort Descending	내림차순 정렬
+Sort Field	정렬 필드
+Sort On	정렬 기준
+Sort Z to A	내림차순 정렬
+Sort by	정렬 기준
+Space	공백
+Sparklines	스파크라인
+Special	특수
+Spelling	맞춤법 검사
+Spin Button	스핀 단추
+Split	나누기
+Stacked	누적
+Stacked Area	누적 영역형
+Stacked Bar	누적 가로 막대형
+Stacked Column	누적 세로 막대형
+Stacked Line	누적 꺾은선형
+Standard Colors	표준 색
+Standard Width	표준 너비
+Standard column width (pixels)	표준 열 너비(픽셀)
+Start a conversation	대화 시작
+Start a new workbook	새 통합 문서 시작
+Statistic	통계
+Statistical	통계
+Step value	단계 값
+Stock	주식형
+Stocks	주식
+Stop	중지
+Stop Recording	기록 중지
+Stop value	종료 값
+Strikethrough	취소선
+Styles	스타일
+Subject	주제
+Subscript	아래 첨자
+Subtotal	부분합
+Subtotals	부분합
+Subtract	빼기
+Suggestions	추천 단어
+Sum	합계
+Summarize by Distinct Count	고유 개수로 요약
+Summarize with PivotTable	피벗 테이블로 요약
+Sunburst	선버스트
+Superscript	위 첨자
+Switch\nRow/Column	행/열\n전환
+Switch Row/Column	행/열 전환
+Switch Window	창 전환
+Switch Windows	창 전환
+Symbol	기호
+Symbols	심볼
+System	시스템
+Tab	탭
+Tab Color	탭 색상
+Table	표
+Table\nStyles	표\n스타일
+Table Design	표 디자인
+Table Name	표 이름
+Table Style Options	표 스타일 옵션
+Table Styles	표 스타일
+Tables	표
+Tabloid	타블로이드
+Tabular	테이블 형식
+Text	텍스트
+Text\nBox	텍스트\n상자
+Text Box	텍스트 상자
+Text length	텍스트 길이
+Text that Contains	텍스트 포함
+Text to\nColumns	텍스트\n나누기
+Text to Columns	텍스트 나누기
+The chart no longer exists.	차트가 더 이상 없습니다.
+The spelling check is complete for the entire sheet.	시트 전체의 맞춤법 검사를 마쳤습니다.
+Theme Colors	테마 색
+Themed Cell Styles	테마 셀 스타일
+Themes	테마
+Then by	다음 기준
+There are no conditional formatting rules on this sheet.	이 시트에 조건부 서식 규칙이 없습니다.
+There are no shapes, pictures or charts on this sheet.	이 시트에 도형, 그림 또는 차트가 없습니다.
+Thesaurus	동의어 사전
+Thick Bottom Border	굵은 아래쪽 테두리
+Thick Outside Borders	굵은 바깥쪽 테두리
+This equation could not be laid out.	이 수식을 배치할 수 없습니다.
+This equation is too large to draw.	이 수식은 너무 커서 그릴 수 없습니다.
+This month	이번 달
+This rule type isn't available yet.	이 규칙 유형은 아직 사용할 수 없습니다.
+This week	이번 주
+Threaded Comments	스레드 댓글
+Time	시간
+Timeline	타임라인
+Title	제목
+Titles and Headings	제목 및 머리글
+To value	찾는 값
+Today	오늘
+Toggle Checkbox	확인란 전환
+Tomorrow	내일
+Too many tab characters: &	탭 문자가 너무 많습니다: &
+Tools	도구
+Top	위쪽
+Top\nAlign	위쪽\n맞춤
+Top 10 Items	상위 10개 항목
+Top 10%	상위 10%
+Top Align	위쪽 맞춤
+Top Border	위쪽 테두리
+Top Margin	위쪽 여백
+Top and Bottom Border	위쪽/아래쪽 테두리
+Top and Double Bottom Border	위쪽/아래쪽 이중 테두리
+Top and Thick Bottom Border	위쪽/굵은 아래쪽 테두리
+Top margin (in)	위쪽 여백(인치)
+Top/Bottom Rules	상위/하위 규칙
+Total	합계
+Total Row	요약 행
+Trace Dependents	종속 셀 추적
+Trace Error	오류 추적
+Trace Precedents	선행 셀 추적
+Translate	번역
+Transpose	행/열 바꾸기
+Treat consecutive delimiters as one	연속된 구분 기호를 하나로 처리
+Treemap	트리맵
+Triangle	삼각형
+Type	종류
+Type (custom format code)	형식(사용자 지정 서식 코드)
+Type a command, e.g. freeze, chart, bold…	명령 입력(예: freeze, chart, bold…)
+Underline	밑줄
+Undo	실행 취소
+Undo History	실행 취소 기록
+Undo list	실행 취소 목록
+Unexpected end of CD row after @	@ 뒤에서 CD 행이 끝났습니다
+Unexpected end of input in a macro argument	매크로 인수 안에서 입력이 끝났습니다
+Unfreeze Panes	틀 고정 취소
+Ungroup	그룹 해제
+Unhide	숨기기 취소
+Unhide Columns	열 숨기기 취소
+Unhide Rows	행 숨기기 취소
+Unhide Sheet	시트 숨기기 취소
+Unhide sheet	숨기기 취소할 시트
+Unhide…	숨기기 취소…
+Unmerge Cells	셀 병합 취소
+Unprotect\nSheet	시트 보호\n해제
+Unprotect Sheet	시트 보호 해제
+Unprotect Sheet…	시트 보호 해제…
+Up	위쪽
+Use AutoFilter	자동 필터 사용
+Use Relative References	상대 참조로 기록
+Use a field's menu to move it between areas	필드 메뉴로 영역 사이를 이동하세요
+Use a formula to determine which cells to format	수식을 사용하여 서식을 지정할 셀 결정
+Use function	사용할 함수
+Use in Formula	수식에서 사용
+Validation	유효성 검사
+Value	값
+Value Field Settings	값 필드 설정
+Values	값
+Values and number formats	값 및 숫자 서식
+Version	버전
+Version, contributors and the AI models that helped	버전, 기여자 및 도움을 준 AI 모델
+Vertical	세로
+Vertical Text	세로 텍스트
+Vertical axis title	세로 축 제목
+View	보기
+View Gridlines	눈금선 보기
+View Headings	머리글 보기
+Visible cells only	화면에 보이는 셀만
+Warning	경고
+Warning Text	경고문
+Watch Window	감시 창
+Waterfall	폭포
+Web	웹
+Web Page	웹 페이지
+Web Page (*.html)	웹 페이지 (*.html)
+Web Page (.html)	웹 페이지(.html)
+Weekday	평일
+What-If\nAnalysis	가상 분석
+What-If Analysis	가상 분석
+White - Green	흰색 - 녹색
+White - Red	흰색 - 빨강
+Whole number	정수
+Wide	넓게
+Width 	너비
+Win/Loss	승패
+Window	창
+Within workbook	통합 문서 전체에서
+WordArt	WordArt
+Workbook	통합 문서
+Workbook\nStatistics	통합 문서\n통계
+Workbook Statistics	통합 문서 통계
+Workbook Views	통합 문서 보기
+Workbook calculation	통합 문서 계산
+Wrap Text	텍스트 줄 바꿈
+Wrap text	텍스트 줄 바꿈
+Year	년
+Yellow Fill with Dark Yellow Text	노랑 채우기 및 진한 노랑 텍스트
+Yesterday	어제
+Z to A	Z에서 A
+Zoom	확대/축소
+Zoom In	확대
+Zoom Out	축소
+Zoom to\nSelection	선택 영역에\n맞춤
+Zoom to 100%	100%로 확대/축소
+Zoom to Selection	선택 영역 확대/축소
+\\nonumber must appear at the end of the row	\\nonumber 는 행 끝에 있어야 합니다
+\middle must be within \left and \right	\middle 은 \left 와 \right 사이에 있어야 합니다
+\tag must appear at the end of the row after the equation body	\tag 는 행 끝, 수식 본문 뒤에 있어야 합니다
+\tag requires an argument	\tag 에는 인수가 필요합니다
+\verb assertion failed	\verb 검사에 실패했습니다
+and	그리고
+dashed	파선
+dotted	점선
+double	이중 실선
+e.g. lookup, average, date	예: lookup, average, date
+equal to	=
+greater than	>
+greater than or equal to	>=
+less than	<
+less than or equal to	<=
+medium	중간 실선
+none	없음
+not between	해당 범위 제외
+not equal to	<>
+only one infix operator per group	그룹당 중위 연산자는 하나만 사용할 수 있습니다
+thick	굵은 실선
+thin	가는 실선
+this workbook	이 통합 문서
+with	서식:
+£ English (United Kingdom)	£ 영어(영국)
+¥ Japanese	¥ 일본어
+€ Euro	€ 유로
+↑  Sort Ascending	↑  오름차순 정렬
+↓  Sort Descending	↓  내림차순 정렬

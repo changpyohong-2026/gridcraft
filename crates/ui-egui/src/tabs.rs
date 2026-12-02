@@ -99,23 +99,23 @@ pub fn sheet_tabs(app: &mut SheetApp, ui: &mut Ui) {
                 }
                 resp.context_menu(|ui| {
                     ui.set_min_width(180.0);
-                    if ui.button("Insert Sheet").clicked() {
+                    if ui.button(crate::i18n::tr("Insert Sheet")).clicked() {
                         app.run_or_alert("home.insertSheet", json!({"before": i}));
                     }
-                    if ui.button("Delete").clicked() {
+                    if ui.button(crate::i18n::tr("Delete")).clicked() {
                         app.run_or_alert("home.deleteSheet", json!({"sheet": i}));
                     }
-                    if ui.button("Rename").clicked() {
+                    if ui.button(crate::i18n::tr("Rename")).clicked() {
                         app.grid.renaming_tab = Some(i);
                         app.grid.rename_text = name.clone();
                     }
-                    if ui.button("Move or Copy…").clicked() {
+                    if ui.button(crate::i18n::tr("Move or Copy…")).clicked() {
                         app.open_dialog("moveSheet", json!({"sheet": i}));
                     }
-                    if ui.button("Duplicate").clicked() {
+                    if ui.button(crate::i18n::tr("Duplicate")).clicked() {
                         app.run_or_alert("sheet.move", json!({"sheet": i, "to": i + 1, "copy": true}));
                     }
-                    ui.menu_button("Tab Color", |ui| {
+                    ui.menu_button(crate::i18n::tr("Tab Color"), |ui| {
                         let colors = app.session.active().map(|d| d.wb.theme.colors).unwrap_or_default();
                         if let Some(c) = crate::widgets::color_palette(ui, &colors, "No Color") {
                             app.run_or_alert("sheet.tabColor", json!({"sheet": i, "color": c}));
@@ -123,17 +123,17 @@ pub fn sheet_tabs(app: &mut SheetApp, ui: &mut Ui) {
                         }
                     });
                     ui.separator();
-                    if ui.button("Hide").clicked() {
+                    if ui.button(crate::i18n::tr("Hide")).clicked() {
                         app.run_or_alert("sheet.hide", json!({"sheet": i}));
                     }
-                    if ui.button("Unhide…").clicked() {
+                    if ui.button(crate::i18n::tr("Unhide…")).clicked() {
                         app.run_or_alert("sheet.unhide", json!({}));
                     }
                     ui.separator();
-                    if ui.button("Protect Sheet…").clicked() {
+                    if ui.button(crate::i18n::tr("Protect Sheet…")).clicked() {
                         app.open_dialog("protectSheet", json!({}));
                     }
-                    if ui.button("Select All Sheets").clicked() {
+                    if ui.button(crate::i18n::tr("Select All Sheets")).clicked() {
                         ui.close();
                     }
                 });
@@ -190,11 +190,11 @@ pub fn status_bar(app: &mut SheetApp, ui: &mut Ui) {
                     gridcraft_engine::Mode::Edit => "Edit",
                     gridcraft_engine::Mode::Point => "Point",
                 };
-                ui.label(egui::RichText::new(mode).font(theme::ui_font(12.5)).color(t.text_dim));
+                ui.label(egui::RichText::new(crate::i18n::tr(mode)).font(theme::ui_font(12.5)).color(t.text_dim));
                 if let Some(d) = app.session.active() {
                     if d.wb.calc.mode == gridcraft_engine::model::CalcMode::Manual {
                         ui.add_space(12.0);
-                        ui.label(egui::RichText::new("Calculate").font(theme::ui_font(12.5)).color(t.text_dim));
+                        ui.label(egui::RichText::new(crate::i18n::tr("Calculate")).font(theme::ui_font(12.5)).color(t.text_dim));
                     }
                     if !d.calc.circular.is_empty() {
                         ui.add_space(12.0);
@@ -205,7 +205,9 @@ pub fn status_bar(app: &mut SheetApp, ui: &mut Ui) {
                     if app.session.clipboard.is_some() && app.editor.is_none() {
                         ui.add_space(12.0);
                         ui.label(
-                            egui::RichText::new("Select destination and press Enter or choose Paste").font(theme::ui_font(12.5)).color(t.text_dim),
+                            egui::RichText::new(crate::i18n::tr("Select destination and press Enter or choose Paste"))
+                                .font(theme::ui_font(12.5))
+                                .color(t.text_dim),
                         );
                     }
                 }
@@ -246,7 +248,7 @@ pub fn status_bar(app: &mut SheetApp, ui: &mut Ui) {
                             ui.painter().rect_filled(r, 3.0, t.hover);
                         }
                         icons::paint(ui.painter(), Rect::from_center_size(r.center(), vec2(14.0, 14.0)), icon, t.text_dim);
-                        if resp.on_hover_text(tip).clicked() {
+                        if resp.on_hover_text(crate::i18n::tr(tip)).clicked() {
                             app.run_or_alert(cmd, json!({}));
                         }
                     }
@@ -267,13 +269,13 @@ pub fn status_bar(app: &mut SheetApp, ui: &mut Ui) {
                         };
                         let mut parts = Vec::new();
                         if st.numeric > 0 {
-                            parts.push(format!("Sum: {}", fmt(st.sum)));
+                            parts.push(format!("{}: {}", crate::i18n::tr("Sum"), fmt(st.sum)));
                         }
                         if st.count > 0 {
-                            parts.push(format!("Count: {}", st.count));
+                            parts.push(format!("{}: {}", crate::i18n::tr("Count"), st.count));
                         }
                         if let Some(a) = st.average {
-                            parts.push(format!("Average: {}", fmt(a)));
+                            parts.push(format!("{}: {}", crate::i18n::tr("Average"), fmt(a)));
                         }
                         for p in parts {
                             ui.label(egui::RichText::new(p).font(theme::ui_font(12.5)).color(t.text_dim));

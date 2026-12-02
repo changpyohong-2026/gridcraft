@@ -18,7 +18,7 @@ pub fn show(app: &mut SheetApp, ui: &mut Ui) {
                 "formatChart" => "Format Chart Area",
                 _ => "",
             };
-            ui.label(egui::RichText::new(title).font(theme::ui_bold(15.0)));
+            ui.label(egui::RichText::new(crate::i18n::tr(title)).font(theme::ui_bold(15.0)));
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                 if crate::widgets::icon_button(ui, crate::icons::Icon::Close, t.text_dim, "Close", vec2(22.0, 22.0)).clicked() {
                     app.grid.pane = None;
@@ -41,7 +41,7 @@ fn comments(app: &mut SheetApp, ui: &mut Ui) {
     let Some(sh) = d.wb.active() else { return };
     let list: Vec<(String, gridcraft_engine::model::Comment)> = sh.comments.iter().map(|(c, m)| (c.a1(), m.clone())).collect();
     if list.is_empty() {
-        ui.label(egui::RichText::new("No comments on this sheet yet. Select a cell and choose New Comment.").italics());
+        ui.label(egui::RichText::new(crate::i18n::tr("No comments on this sheet yet. Select a cell and choose New Comment.")).italics());
     }
     for (cell, c) in list {
         egui::Frame::NONE
@@ -58,7 +58,7 @@ fn comments(app: &mut SheetApp, ui: &mut Ui) {
                     }
                     ui.label(egui::RichText::new(&c.author).color(Color32::from_gray(90)));
                     if c.resolved {
-                        ui.label(egui::RichText::new("Resolved").small().color(Color32::from_rgb(0x10, 0x7C, 0x41)));
+                        ui.label(egui::RichText::new(crate::i18n::tr("Resolved")).small().color(Color32::from_rgb(0x10, 0x7C, 0x41)));
                     }
                 });
                 ui.label(&c.text);
@@ -68,15 +68,18 @@ fn comments(app: &mut SheetApp, ui: &mut Ui) {
                 let key = egui::Id::new(("reply", &cell));
                 let mut draft: String = ui.ctx().data_mut(|m| m.get_temp(key)).unwrap_or_default();
                 ui.horizontal(|ui| {
-                    let r = ui.add(egui::TextEdit::singleline(&mut draft).hint_text("Reply…").desired_width(ui.available_width() - 120.0));
-                    if (r.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter)) || ui.small_button("Send").clicked()) && !draft.is_empty() {
+                    let r = ui
+                        .add(egui::TextEdit::singleline(&mut draft).hint_text(crate::i18n::tr("Reply…")).desired_width(ui.available_width() - 120.0));
+                    if (r.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter)) || ui.small_button(crate::i18n::tr("Send")).clicked())
+                        && !draft.is_empty()
+                    {
                         app.run_or_alert("review.replyComment", json!({"cell": cell, "text": draft}));
                         draft.clear();
                     }
                     if ui.small_button(if c.resolved { "Reopen" } else { "Resolve" }).clicked() {
                         app.run_or_alert("review.resolveComment", json!({"cell": cell, "resolved": !c.resolved}));
                     }
-                    if ui.small_button("Delete").clicked() {
+                    if ui.small_button(crate::i18n::tr("Delete")).clicked() {
                         app.run_or_alert("review.deleteComment", json!({"cell": cell}));
                     }
                 });
@@ -87,7 +90,7 @@ fn comments(app: &mut SheetApp, ui: &mut Ui) {
 }
 
 fn watch(app: &mut SheetApp, ui: &mut Ui) {
-    if ui.button("Add Watch (active cell)").clicked()
+    if ui.button(crate::i18n::tr("Add Watch (active cell)")).clicked()
         && let Some(d) = app.session.active()
         && let Some(sh) = d.wb.active()
     {
@@ -96,9 +99,9 @@ fn watch(app: &mut SheetApp, ui: &mut Ui) {
     }
     let list = app.session.run("formulas.watchWindow", json!({})).unwrap_or(Json::Null);
     egui::Grid::new("watch_grid").striped(true).num_columns(4).show(ui, |ui| {
-        ui.strong("Cell");
-        ui.strong("Value");
-        ui.strong("Formula");
+        ui.strong(crate::i18n::tr("Cell"));
+        ui.strong(crate::i18n::tr("Value"));
+        ui.strong(crate::i18n::tr("Formula"));
         ui.label("");
         ui.end_row();
         for w in list.as_array().cloned().unwrap_or_default() {
@@ -118,7 +121,7 @@ fn selection(app: &mut SheetApp, ui: &mut Ui) {
     let list = app.session.run("arrange.selectionPane", json!({})).unwrap_or(Json::Null);
     let items = list.as_array().cloned().unwrap_or_default();
     if items.is_empty() {
-        ui.label(egui::RichText::new("There are no shapes, pictures or charts on this sheet.").italics());
+        ui.label(egui::RichText::new(crate::i18n::tr("There are no shapes, pictures or charts on this sheet.")).italics());
     }
     for it in items.iter().rev() {
         let kind = it["kind"].as_str().unwrap_or("").to_string();
@@ -128,13 +131,13 @@ fn selection(app: &mut SheetApp, ui: &mut Ui) {
             if ui.selectable_label(sel, it["name"].as_str().unwrap_or("")).clicked() {
                 app.selected_chart = Some(id);
             }
-            if ui.small_button("▲").on_hover_text("Bring Forward").clicked() {
+            if ui.small_button("▲").on_hover_text(crate::i18n::tr("Bring Forward")).clicked() {
                 app.run_or_alert("arrange.bringForward", json!({"kind": kind, "id": id}));
             }
-            if ui.small_button("▼").on_hover_text("Send Backward").clicked() {
+            if ui.small_button("▼").on_hover_text(crate::i18n::tr("Send Backward")).clicked() {
                 app.run_or_alert("arrange.sendBackward", json!({"kind": kind, "id": id}));
             }
-            if ui.small_button("✕").on_hover_text("Delete").clicked() {
+            if ui.small_button("✕").on_hover_text(crate::i18n::tr("Delete")).clicked() {
                 app.run_or_alert("object.delete", json!({"kind": kind, "id": id}));
             }
         });
@@ -143,21 +146,21 @@ fn selection(app: &mut SheetApp, ui: &mut Ui) {
 
 fn format_chart(app: &mut SheetApp, ui: &mut Ui) {
     let Some(id) = app.selected_chart else {
-        ui.label(egui::RichText::new("Select a chart to format it.").italics());
+        ui.label(egui::RichText::new(crate::i18n::tr("Select a chart to format it.")).italics());
         return;
     };
     let Some(chart) = app.session.active().and_then(|d| d.wb.active().and_then(|s| s.charts.iter().find(|c| c.id == id).cloned())) else {
-        ui.label("The chart no longer exists.");
+        ui.label(crate::i18n::tr("The chart no longer exists."));
         return;
     };
     let theme = app.session.active().map(|d| d.wb.theme.clone()).unwrap_or_default();
-    ui.collapsing("Chart Title", |ui| {
+    ui.collapsing(crate::i18n::tr("Chart Title"), |ui| {
         let mut title = chart.title.clone().unwrap_or_default();
         if ui.text_edit_singleline(&mut title).lost_focus() {
             app.run_or_alert("chart.set", json!({"chart": id, "title": title}));
         }
     });
-    ui.collapsing("Chart Type", |ui| {
+    ui.collapsing(crate::i18n::tr("Chart Type"), |ui| {
         ui.horizontal_wrapped(|ui| {
             for (l, k, s) in [
                 ("Column", "column", ""),
@@ -170,47 +173,47 @@ fn format_chart(app: &mut SheetApp, ui: &mut Ui) {
                 ("Scatter", "scatter", ""),
                 ("Radar", "radar", ""),
             ] {
-                if ui.button(l).clicked() {
+                if ui.button(crate::i18n::tr(l)).clicked() {
                     app.run_or_alert("chart.set", json!({"chart": id, "type": k, "subtype": s}));
                 }
             }
         });
     });
-    ui.collapsing("Legend", |ui| {
+    ui.collapsing(crate::i18n::tr("Legend"), |ui| {
         ui.horizontal(|ui| {
             for (l, v) in [("None", "none"), ("Bottom", "bottom"), ("Top", "top"), ("Left", "left"), ("Right", "right")] {
                 let cur = format!("{:?}", chart.legend).eq_ignore_ascii_case(v);
-                if ui.selectable_label(cur, l).clicked() {
+                if ui.selectable_label(cur, crate::i18n::tr(l)).clicked() {
                     app.run_or_alert("chart.set", json!({"chart": id, "legend": v}));
                 }
             }
         });
     });
-    ui.collapsing("Elements", |ui| {
+    ui.collapsing(crate::i18n::tr("Elements"), |ui| {
         let mut dl = chart.data_labels;
-        if ui.checkbox(&mut dl, "Data Labels").changed() {
+        if ui.checkbox(&mut dl, crate::i18n::tr("Data Labels")).changed() {
             app.run_or_alert("chart.set", json!({"chart": id, "dataLabels": dl}));
         }
         let mut gl = chart.gridlines;
-        if ui.checkbox(&mut gl, "Gridlines").changed() {
+        if ui.checkbox(&mut gl, crate::i18n::tr("Gridlines")).changed() {
             app.run_or_alert("chart.set", json!({"chart": id, "gridlines": gl}));
         }
         let mut xt = chart.x_title.clone().unwrap_or_default();
         ui.horizontal(|ui| {
-            ui.label("Horizontal axis title:");
+            ui.label(crate::i18n::tr("Horizontal axis title:"));
             if ui.text_edit_singleline(&mut xt).lost_focus() {
                 app.run_or_alert("chart.set", json!({"chart": id, "xTitle": if xt.is_empty() { Json::Null } else { json!(xt) }}));
             }
         });
         let mut yt = chart.y_title.clone().unwrap_or_default();
         ui.horizontal(|ui| {
-            ui.label("Vertical axis title:");
+            ui.label(crate::i18n::tr("Vertical axis title:"));
             if ui.text_edit_singleline(&mut yt).lost_focus() {
                 app.run_or_alert("chart.set", json!({"chart": id, "yTitle": if yt.is_empty() { Json::Null } else { json!(yt) }}));
             }
         });
     });
-    ui.collapsing("Series", |ui| {
+    ui.collapsing(crate::i18n::tr("Series"), |ui| {
         let data = app.session.active().map(|d| gridcraft_chart::resolve(&d.wb, d.wb.active_sheet, &chart));
         for (i, s) in chart.series.iter().enumerate() {
             let name = data.as_ref().and_then(|d| d.series.get(i)).map(|x| x.name.clone()).unwrap_or_else(|| format!("Series {}", i + 1));
@@ -221,7 +224,7 @@ fn format_chart(app: &mut SheetApp, ui: &mut Ui) {
                 ui.painter().rect_filled(r, 2.0, col);
                 ui.label(&name);
                 ui.label(egui::RichText::new(&s.values).small().color(Color32::from_gray(110)));
-                ui.menu_button("Fill…", |ui| {
+                ui.menu_button(crate::i18n::tr("Fill…"), |ui| {
                     if let Some(c) = crate::widgets::color_palette(ui, &theme.colors, "Automatic") {
                         app.run_or_alert(
                             "chart.formatSelection",
@@ -233,7 +236,7 @@ fn format_chart(app: &mut SheetApp, ui: &mut Ui) {
             });
         }
     });
-    ui.collapsing("Colors & Layout", |ui| {
+    ui.collapsing(crate::i18n::tr("Colors & Layout"), |ui| {
         ui.horizontal_wrapped(|ui| {
             for p in ["colorful", "monochrome", "accent1", "accent2", "accent3", "accent4", "accent5", "accent6"] {
                 if ui.button(p).clicked() {
@@ -249,7 +252,7 @@ fn format_chart(app: &mut SheetApp, ui: &mut Ui) {
             }
         });
     });
-    ui.collapsing("Size", |ui| {
+    ui.collapsing(crate::i18n::tr("Size"), |ui| {
         let mut w = chart.anchor.width;
         let mut h = chart.anchor.height;
         let a = ui.add(egui::DragValue::new(&mut w).prefix("Width ").range(40.0..=4000.0));
