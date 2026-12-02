@@ -34,7 +34,7 @@ pub fn specs() -> Vec<CommandSpec> {
             s,
             &with(p, "style", json!("double"))
         )),
-        cmd!("home.strikethrough", "Strikethrough", ["Home", "Font"], Some("Cmd+Shift+X"), "{range?, on?}", has_doc, |s, p| toggle(
+        cmd!("home.strikethrough", "Strikethrough", ["Home", "Font"], Some("Cmd+5"), "{range?, on?}", has_doc, |s, p| toggle(
             s,
             p,
             |st| st.font.strike,

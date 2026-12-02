@@ -97,7 +97,7 @@ pub fn title_bar(app: &mut SheetApp, ui: &mut Ui) {
             );
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                 ui.add_space(8.0);
-                if icon_button(ui, Icon::Search, t.text_dim, "Search commands (⌘⇧Space)", vec2(28.0, 26.0)).clicked() {
+                if icon_button(ui, Icon::Search, t.text_dim, "Search commands", vec2(28.0, 26.0)).clicked() {
                     app.open_dialog("commandSearch", json!({}));
                 }
                 let share = small_button(ui, Icon::Share, "Share", "Share: export or save a copy", true);
@@ -603,7 +603,7 @@ fn home(app: &mut SheetApp, ui: &mut Ui) {
     // Editing
     ui.vertical(|ui| {
         ui.horizontal(|ui| {
-            let (s, sa) = split_button(ui, Icon::Sum, None, "AutoSum (⌘⇧T)");
+            let (s, sa) = split_button(ui, Icon::Sum, None, "AutoSum (Alt+=)");
             if s {
                 act(app, "formulas.autoSum", json!({}));
             }
@@ -1426,7 +1426,7 @@ fn data(app: &mut SheetApp, ui: &mut Ui) {
     if big_button(ui, Icon::SortFilter, "Sort", "Custom Sort", false).clicked() {
         app.open_dialog("sort", json!({}));
     }
-    if big_button(ui, Icon::Filter, "Filter", "Filter (⌘⇧F)", false).clicked() {
+    if big_button(ui, Icon::Filter, "Filter", "Filter (⌘⇧L)", false).clicked() {
         act(app, "data.filter", json!({}));
     }
     ui.vertical(|ui| {
@@ -1746,7 +1746,12 @@ pub fn shortcut(app: &mut SheetApp, key: Key, m: Modifiers) {
             app.open_dialog("insertLink", json!({}));
             None
         }
-        Key::F if shift => Some(("data.filter", json!({}))),
+        // Local: Excel keys — Ctrl+Shift+F opens Format Cells on the Font tab, Ctrl+Shift+L filters.
+        Key::F if shift => {
+            app.open_dialog("formatCells", json!({"tab": "Font"}));
+            None
+        }
+        Key::L if shift => Some(("data.filter", json!({}))),
         Key::F => {
             app.open_dialog("find", json!({}));
             None
@@ -1766,6 +1771,7 @@ pub fn shortcut(app: &mut SheetApp, key: Key, m: Modifiers) {
             app.open_dialog("formatCells", json!({}));
             None
         }
+        Key::Num5 if !shift => Some(("home.strikethrough", json!({}))),
         Key::Num9 if shift => Some(("home.unhideRows", json!({}))),
         Key::Num9 => Some(("home.hideRows", json!({}))),
         Key::Num0 if shift => Some(("home.unhideColumns", json!({}))),
@@ -1774,7 +1780,8 @@ pub fn shortcut(app: &mut SheetApp, key: Key, m: Modifiers) {
             app.open_dialog("deleteCells", json!({}));
             None
         }
-        Key::Plus | Key::Equals if shift => {
+        // Ctrl+Shift+= arrives as Plus (US layout) or Equals with Shift; numpad Ctrl++ as Plus.
+        Key::Plus | Key::Equals if shift || key == Key::Plus => {
             app.open_dialog("insertCells", json!({}));
             None
         }

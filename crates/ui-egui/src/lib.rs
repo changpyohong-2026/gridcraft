@@ -368,6 +368,11 @@ impl SheetApp {
 
     /// Per-frame logic (control channel, screenshots). Call before `ui`.
     pub fn logic(&mut self, ctx: &egui::Context) {
+        // Local: Ctrl+=/-/0 are sheet keys (Delete/Insert Cells, Hide Columns), not egui's
+        // whole-interface zoom (egui 0.36 `Options::zoom_with_keyboard`, applied in `end_pass`).
+        if ctx.options(|o| o.zoom_with_keyboard) {
+            ctx.options_mut(|o| o.zoom_with_keyboard = false);
+        }
         if !self.fonts_ready {
             // New fonts apply from the next frame on: paint nothing until then.
             if self.fonts_set {
