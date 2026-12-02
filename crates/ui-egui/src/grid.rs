@@ -417,6 +417,12 @@ pub fn show(app: &mut SheetApp, ui: &mut egui::Ui) {
     }
     // Interaction.
     interact(app, ui, &resp, &geo, sh, &wb);
+    // After `interact` (which returns early on clicks and drags, before its keyboard handling):
+    // the IME request must go out on every frame the grid has focus, or egui-winit turns the
+    // input method off for that frame and X11 recreates the input context.
+    if app.dialog.is_none() && app.message.is_none() {
+        request_grid_ime(app, ui.ctx(), &resp, &geo, sh);
+    }
     if app.editor.as_ref().is_some_and(|e| !e.from_formula_bar) {
         in_cell_editor(app, ui, &geo, sh, &wb);
     }
@@ -1565,7 +1571,6 @@ fn keyboard(app: &mut SheetApp, ctx: &egui::Context, resp: &egui::Response, geo:
     ctx.memory_mut(|m| {
         m.set_focus_lock_filter(resp.id, egui::EventFilter { tab: true, horizontal_arrows: true, vertical_arrows: true, escape: true })
     });
-    request_grid_ime(app, ctx, resp, geo, sh);
     let events = ctx.input(|i| i.events.clone());
     let page = ((geo.cells.height() / geo.z) / sh.default_row_height).floor().max(1.0) as i64;
     for ev in events {

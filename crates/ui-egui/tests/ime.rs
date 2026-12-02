@@ -172,3 +172,23 @@ fn formula_bar_composes_hangul() {
     frame(&mut h, [], "fb after");
     assert_eq!(value(&h, "A1"), Value::from("한글"));
 }
+
+/// A real pointer click on another cell moves the selection without interrupting the input
+/// method (no `request_focus` on the already-focused grid), and composition still starts there.
+#[test]
+fn pointer_click_on_another_cell_keeps_the_input_method() {
+    let mut h = harness();
+    frame(&mut h, [], "idle");
+    let rect = h.output().platform_output.ime.unwrap().rect;
+    let target = rect.center() + egui::vec2(rect.width() * 2.0, rect.height() * 3.0);
+    frame(&mut h, [Event::PointerMoved(target)], "move");
+    let press = |pressed| Event::PointerButton { pos: target, button: egui::PointerButton::Primary, pressed, modifiers: Modifiers::NONE };
+    frame(&mut h, [press(true)], "press");
+    frame(&mut h, [press(false)], "release");
+    frame(&mut h, [], "after click");
+    assert_eq!(active(&h), "C4", "the click selected another cell");
+    frame(&mut h, [preedit("ㅎ")], "jamo after click");
+    frame(&mut h, [commit("하")].into_iter().chain(enter()), "commit");
+    frame(&mut h, [], "done");
+    assert_eq!(value(&h, "C4"), Value::from("하"));
+}
