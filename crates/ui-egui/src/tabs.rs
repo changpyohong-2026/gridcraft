@@ -37,6 +37,8 @@ pub fn sheet_tabs(app: &mut SheetApp, ui: &mut Ui) {
                 let tw = ui.painter().layout_no_wrap(name.clone(), font.clone(), t.text).size().x;
                 let w = (tw + 32.0).max(72.0);
                 let (r, resp) = ui.allocate_exact_size(vec2(w, 30.0), Sense::click_and_drag());
+                // Local: name the painted tab for accessibility (and headless tests).
+                resp.widget_info(|| egui::WidgetInfo::selected(egui::WidgetType::SelectableLabel, true, active, &name));
                 let r = r.shrink2(vec2(0.0, 1.0));
                 if active {
                     ui.painter().rect_filled(Rect::from_min_max(pos2(r.left(), r.top() - 2.0), r.max), 4.0, t.tab_active);

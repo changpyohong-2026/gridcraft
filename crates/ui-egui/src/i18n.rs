@@ -158,6 +158,26 @@ pub fn translate(lang: Language, text: &str) -> Option<String> {
 /// Translates an interface label into the current language; untranslated text stays English
 /// (and, in Korean, is recorded for [`misses`]).
 pub fn tr(text: &str) -> String {
+    platform_keys(&tr_raw(text))
+}
+
+/// Local: shortcut hints are written Mac-style in the source ("Save (⌘S)"); everywhere but macOS
+/// the key is Ctrl, so the bracketed hint at the end of a label reads "Save (Ctrl+S)" there.
+pub fn platform_keys(text: &str) -> String {
+    if cfg!(target_os = "macos") {
+        return text.to_string();
+    }
+    let Some(head) = text.strip_suffix(')') else { return text.to_string() };
+    let Some((label, inner)) = head.rsplit_once(" (") else { return text.to_string() };
+    let mac = inner.chars().any(|c| matches!(c, '⌘' | '⌃' | '⌥' | '⇧')) || inner.contains("Cmd+");
+    if !is_shortcut(inner) || !mac {
+        return text.to_string();
+    }
+    let keys = inner.replace("Cmd+", "Ctrl+").replace(['⌘', '⌃'], "Ctrl+").replace('⌥', "Alt+").replace('⇧', "Shift+");
+    format!("{label} ({keys})")
+}
+
+fn tr_raw(text: &str) -> String {
     let lang = current();
     if lang == Language::En {
         return text.to_string();
@@ -194,6 +214,19 @@ mod tests {
     use super::*;
 
     #[test]
+    fn shortcut_hints_use_ctrl_off_macos() {
+        if cfg!(target_os = "macos") {
+            return;
+        }
+        assert_eq!(platform_keys("Save (⌘S)"), "Save (Ctrl+S)");
+        assert_eq!(platform_keys("AutoSum (⌘⇧T)"), "AutoSum (Ctrl+Shift+T)");
+        assert_eq!(platform_keys("Insert Function (⇧F3)"), "Insert Function (Shift+F3)");
+        assert_eq!(platform_keys("Strikethrough (Cmd+5)"), "Strikethrough (Ctrl+5)");
+        assert_eq!(platform_keys("AutoSum (Alt+=)"), "AutoSum (Alt+=)");
+        assert_eq!(platform_keys("Total (A1)"), "Total (A1)");
+    }
+
+    #[test]
     fn parse_locale_tags() {
         assert_eq!(Language::parse("ko_KR.UTF-8"), Some(Language::Ko));
         assert_eq!(Language::parse("en-US"), Some(Language::En));
@@ -216,7 +249,7 @@ mod tests {
     fn korean_lookup_and_suffixes() {
         set_current(Language::Ko);
         assert_eq!(tr("Paste"), "붙여넣기");
-        assert_eq!(tr("Paste (⌘V)"), "붙여넣기 (⌘V)");
+        assert_eq!(tr("Paste (⌘V)"), if cfg!(target_os = "macos") { "붙여넣기 (⌘V)" } else { "붙여넣기 (Ctrl+V)" });
         assert_eq!(tr("Zoom…"), "확대/축소…");
         assert_eq!(tr("zzz unknown"), "zzz unknown");
         assert!(misses().contains(&"zzz unknown".to_string()));
