@@ -290,12 +290,8 @@ fn alt_equals_runs_autosum_without_typing_equals() {
     }
     assert_eq!(active(&h), "A4");
     key_text(&mut h, Key::Equals, Modifiers::ALT, Some("="));
-    let ed = h.state().editor.as_ref().map(|e| e.text.clone());
-    match ed {
-        // AutoSum may leave the formula in the editor for confirmation.
-        Some(t) => assert!(t.to_uppercase().starts_with("=SUM("), "editor holds the AutoSum formula, got {t:?}"),
-        None => assert_eq!(value(&h, "A4"), Value::Number(12.0)),
-    }
+    assert!(h.state().editor.is_none(), "the \"=\" typed with Alt+= does not start an edit");
+    assert_eq!(value(&h, "A4"), Value::Number(12.0), "AutoSum enters =SUM(A1:A3)");
 }
 
 #[test]
